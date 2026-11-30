@@ -2,6 +2,12 @@
 
 Newest first, one section per day.
 
+## 2026-12-01
+
+- The web UI is served with @fastify/static 11.0.0 instead of 10.1.12, a major version. Nothing changes for users: on a local run with the fake sensors, the page, its script and its stylesheet load, and a missing file gets a 404.
+- The development tools moved to Vite 8.4.0, Vitest 5.1.2 and Node's type definitions 26.6.11. None of them is in the Docker image.
+- The Docker image compiles the upstream `aranet` CLI with Rust 1.100 instead of 1.99. CI built and smoke-tested the image.
+
 ## 2026-11-30
 
 - The project and the Docker image build with pnpm 12 (12.23.0) instead of 11.22.0. `pnpm-lock.yaml` now also pins pnpm itself, with integrity hashes.
