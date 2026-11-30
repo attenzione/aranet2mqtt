@@ -1,7 +1,7 @@
 # Dependabot version updates, checked weekly on Friday at 05:00 UTC. Minor and
 # patch updates come as one grouped pull request; majors come one by one.
 #
-# Cooldown: pnpm 11 rejects lockfile entries published less than a day ago
+# Cooldown: pnpm rejects lockfile entries published less than a day ago
 # (minimumReleaseAge), so `pnpm install --frozen-lockfile` in the Docker build
 # would fail on a lockfile Dependabot wrote from brand-new releases.
 version: 2

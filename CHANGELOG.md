@@ -2,6 +2,10 @@
 
 Newest first, one section per day.
 
+## 2026-11-30
+
+- The project and the Docker image build with pnpm 12 (12.23.0) instead of 11.22.0. `pnpm-lock.yaml` now also pins pnpm itself, with integrity hashes.
+
 ## 2026-11-27
 
 - The Docker image is also published to GitHub's container registry as `ghcr.io/attenzione/aranet2mqtt`, with the same tags and platforms as on Docker Hub. It has no anonymous pull limits and needs no Docker Hub account.

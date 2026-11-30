@@ -31,7 +31,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
 # ---------------------------------------------------------------------------
 # 2. Node dependencies and the build.
 FROM node:26-alpine AS node-base
-RUN npm install -g pnpm@11.22.0
+RUN npm install -g pnpm@12.23.0
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 

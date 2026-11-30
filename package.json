@@ -1,6 +1,6 @@
 {
   "name": "aranet2mqtt",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Aranet4 sensors on MQTT as a Zigbee2MQTT-style bridge, with a web UI.",
   "type": "module",
   "license": "MIT",
@@ -9,10 +9,10 @@
     "url": "git+https://github.com/attenzione/aranet2mqtt.git"
   },
   "private": true,
-  "packageManager": "pnpm@11.22.0",
+  "packageManager": "pnpm@12.23.0",
   "engines": {
     "node": ">=26",
-    "pnpm": ">=11"
+    "pnpm": ">=12"
   },
   "scripts": {
     "build": "pnpm build:server && pnpm build:ui",
