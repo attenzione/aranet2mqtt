@@ -4,6 +4,7 @@ Newest first, one section per day.
 
 ## 2026-12-01
 
+- dprint's plugins are now npm devDependencies instead of URLs in `dprint.jsonc`, so Dependabot updates them along with the other development tools. They are the same versions as before, so the formatting doesn't change, and `pnpm format` no longer downloads them from plugins.dprint.dev.
 - The code, configuration and docs are formatted with [dprint](https://dprint.dev), using its standard settings except for single quotes in TypeScript (JSX attributes keep double quotes): TypeScript, JSON, Markdown, CSS, HTML and YAML. `pnpm format` formats everything, and CI fails a pull request with an unformatted file (`pnpm format:check`).
 - CI on main also builds the Docker image for arm64 now, on an arm runner, and saves its layer cache, so the Publish workflow has a cache for both platforms. Until now only amd64 had one: for 0.3.2, the arm64 build took about 5 minutes and compiled the `aranet` CLI from scratch, while amd64 took 37 seconds. Pull requests still build amd64 only. The README's Release steps now say to wait for CI on main before pushing the tag.
 - The web UI is served with @fastify/static 11.0.0 instead of 10.1.12, a major version. Nothing changes for users: on a local run with the fake sensors, the page, its script and its stylesheet load, and a missing file gets a 404.
