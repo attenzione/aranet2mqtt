@@ -10,13 +10,27 @@
 
 import { EventEmitter } from 'node:events';
 
-import { FriendlyName, UserError, type BluetoothConfig, type Config, type ConfigStore, type DeviceConfig, type MqttConfig } from '../config.ts';
+import {
+  type BluetoothConfig,
+  type Config,
+  type ConfigStore,
+  type DeviceConfig,
+  FriendlyName,
+  type MqttConfig,
+  UserError,
+} from '../config.ts';
 import type { Level, Logger } from '../log.ts';
 import type { Reading, ReadingSource, Sighting, SourceStatus } from '../source/types.ts';
 import { deviceIeee, isMacAddress, modelFromName, SUPPORTED_MODELS } from './ids.ts';
 import type { MqttLink, Outgoing } from './mqtt.ts';
 import {
-  bridgeDevices, bridgeInfo, deviceEvent, interviewEvent, measuredValues, statePayload, type JsonObject,
+  bridgeDevices,
+  bridgeInfo,
+  deviceEvent,
+  interviewEvent,
+  type JsonObject,
+  measuredValues,
+  statePayload,
 } from './payloads.ts';
 
 const ONLINE = JSON.stringify({ state: 'online' });
@@ -90,7 +104,13 @@ export interface BridgeStatus {
   z2m_version: string;
   commit: string;
   ieee_address: string;
-  mqtt: { configured: boolean; connected: boolean; url: string | undefined; error: string | undefined; base_topic: string };
+  mqtt: {
+    configured: boolean;
+    connected: boolean;
+    url: string | undefined;
+    error: string | undefined;
+    base_topic: string;
+  };
   bluetooth: SourceStatus;
   permit_join: { active: boolean; end: number | null };
   devices: DeviceStatus[];
@@ -143,12 +163,18 @@ export class Bridge extends EventEmitter<{ restart: [] }> {
   start(): void {
     this.#startedAt = this.#now();
     this.#mqtt.on('connect', () => this.#guard('announcing on connect', () => this.#onConnect()));
-    this.#mqtt.on('message', (topic, payload) => this.#guard(`handling ${topic}`, () => this.#onMessage(topic, payload)));
+    this.#mqtt.on(
+      'message',
+      (topic, payload) => this.#guard(`handling ${topic}`, () => this.#onMessage(topic, payload)),
+    );
     this.#source.on('reading', (reading) => this.#guard('handling a reading', () => this.#onReading(reading)));
     this.#source.on('sighting', (sighting) => this.#guard('handling a sighting', () => this.#onSighting(sighting)));
     this.#startMqtt();
     this.#source.start();
-    this.#availabilityTimer = setInterval(() => this.#guard('checking availability', () => this.#checkAvailability()), this.#availabilityCheckMs);
+    this.#availabilityTimer = setInterval(
+      () => this.#guard('checking availability', () => this.#checkAvailability()),
+      this.#availabilityCheckMs,
+    );
     this.#availabilityTimer.unref();
   }
 
@@ -222,7 +248,7 @@ export class Bridge extends EventEmitter<{ restart: [] }> {
   }
 
   async #addDevice(bleName: string, friendlyName?: string): Promise<[string, DeviceConfig]> {
-    if (isMacAddress(bleName)) throw new UserError('Wait until the sensor\'s Bluetooth name is known, then add it');
+    if (isMacAddress(bleName)) throw new UserError("Wait until the sensor's Bluetooth name is known, then add it");
     const model = modelFromName(bleName);
     if (!SUPPORTED_MODELS.has(model)) throw new UserError(`${model} is not supported yet; only Aranet4 is`);
     const ieee = deviceIeee(bleName);
@@ -327,7 +353,9 @@ export class Bridge extends EventEmitter<{ restart: [] }> {
     const final: Outgoing[] = [];
     if (oldBase !== next.base_topic) {
       // Leave nothing behind under the old base topic, or clients would still find a bridge there.
-      for (const topic of ['bridge/state', 'bridge/info', 'bridge/devices']) final.push([`${oldBase}/${topic}`, '', BRIDGE_TOPIC]);
+      for (const topic of ['bridge/state', 'bridge/info', 'bridge/devices']) {
+        final.push([`${oldBase}/${topic}`, '', BRIDGE_TOPIC]);
+      }
       for (const name of oldDevices) {
         final.push([`${oldBase}/${name}`, '', BRIDGE_TOPIC], [`${oldBase}/${name}/availability`, '', BRIDGE_TOPIC]);
       }
@@ -353,7 +381,11 @@ export class Bridge extends EventEmitter<{ restart: [] }> {
     });
     this.#logger.level = change.log_level;
     const { scan_interval, listen_duration, discovery_interval } = change.bluetooth;
-    this.#source.reconfigure({ scanInterval: scan_interval, listenDuration: listen_duration, discoveryInterval: discovery_interval });
+    this.#source.reconfigure({
+      scanInterval: scan_interval,
+      listenDuration: listen_duration,
+      discoveryInterval: discovery_interval,
+    });
     await this.#publishInfo();
     await this.#checkAvailability();
   }
@@ -464,7 +496,10 @@ export class Bridge extends EventEmitter<{ restart: [] }> {
     if (isRecord(body) && (typeof body.transaction === 'string' || typeof body.transaction === 'number')) {
       response.transaction = body.transaction;
     }
-    await this.#mqtt.publish(`${this.base}/bridge/response/${path}`, JSON.stringify(response), { qos: 1, retain: false });
+    await this.#mqtt.publish(`${this.base}/bridge/response/${path}`, JSON.stringify(response), {
+      qos: 1,
+      retain: false,
+    });
   }
 
   async #handleRequest(path: string, body: unknown): Promise<JsonObject> {
@@ -474,7 +509,10 @@ export class Bridge extends EventEmitter<{ restart: [] }> {
         const value = isRecord(body) ? (body.time ?? body.value) : body;
         let seconds: number;
         if (typeof value === 'boolean') seconds = value ? PERMIT_JOIN_MAX_S : 0;
-        else if (typeof value === 'number' || (typeof value === 'string' && value.trim() !== '' && !Number.isNaN(Number(value)))) seconds = Number(value);
+        else if (
+          typeof value === 'number'
+          || (typeof value === 'string' && value.trim() !== '' && !Number.isNaN(Number(value)))
+        ) seconds = Number(value);
         else throw new Error('Expected {"time": <seconds>}');
         return { time: await this.setPermitJoin(seconds) };
       }
@@ -482,7 +520,9 @@ export class Bridge extends EventEmitter<{ restart: [] }> {
         return { healthy: true };
       case 'device/rename': {
         const from = fields.last === true ? this.#lastJoined : fields.from;
-        if (typeof from !== 'string' || typeof fields.to !== 'string') throw new Error('Expected {"from": <name or address>, "to": <new name>}');
+        if (typeof from !== 'string' || typeof fields.to !== 'string') {
+          throw new Error('Expected {"from": <name or address>, "to": <new name>}');
+        }
         const result = await this.renameDevice(from, fields.to);
         return { ...result, homeassistant_rename: false };
       }
@@ -507,9 +547,16 @@ export class Bridge extends EventEmitter<{ restart: [] }> {
   }
 
   async #publishInfo(): Promise<void> {
-    await this.#publishBridge('info', bridgeInfo({
-      version: this.#version, commit: this.#commit, config: this.#config, permitJoinEnd: this.#permitJoinEnd,
-    }), true);
+    await this.#publishBridge(
+      'info',
+      bridgeInfo({
+        version: this.#version,
+        commit: this.#commit,
+        config: this.#config,
+        permitJoinEnd: this.#permitJoinEnd,
+      }),
+      true,
+    );
   }
 
   async #publishDevices(): Promise<void> {
@@ -521,7 +568,11 @@ export class Bridge extends EventEmitter<{ restart: [] }> {
   }
 
   async #publishAvailability(device: DeviceConfig, available: boolean): Promise<void> {
-    await this.#mqtt.publish(`${this.base}/${device.friendly_name}/availability`, available ? ONLINE : OFFLINE, BRIDGE_TOPIC);
+    await this.#mqtt.publish(
+      `${this.base}/${device.friendly_name}/availability`,
+      available ? ONLINE : OFFLINE,
+      BRIDGE_TOPIC,
+    );
   }
 
   async #publishState(device: DeviceConfig, rt: Runtime, force: boolean): Promise<void> {
@@ -571,7 +622,9 @@ export class Bridge extends EventEmitter<{ restart: [] }> {
   #checkName(name: string, ieee: string): string {
     const parsed = FriendlyName.safeParse(name);
     if (!parsed.success) throw new UserError(`Friendly name ${parsed.error.issues[0]?.message ?? 'is not valid'}`);
-    const taken = Object.entries(this.#config.devices).some(([other, d]) => other !== ieee && d.friendly_name === parsed.data);
+    const taken = Object.entries(this.#config.devices).some(([other, d]) =>
+      other !== ieee && d.friendly_name === parsed.data
+    );
     if (taken) throw new UserError(`Another device is already called "${parsed.data}"`);
     return parsed.data;
   }

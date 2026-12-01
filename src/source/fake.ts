@@ -53,7 +53,9 @@ export class FakeSource extends EventEmitter<SourceEvents> implements ReadingSou
 
   discover(): void {
     const at = new Date();
-    for (const s of this.sensors) this.emit('sighting', { name: s.name, address: s.address, rssi: null, model: 'Aranet4', at });
+    for (const s of this.sensors) {
+      this.emit('sighting', { name: s.name, address: s.address, rssi: null, model: 'Aranet4', at });
+    }
     this.#status = { ...this.#status, lastDiscoveryAt: at.toISOString() };
     this.emit('status');
   }

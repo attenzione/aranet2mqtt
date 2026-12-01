@@ -14,7 +14,8 @@ import { randomIeee } from './bridge/ids.ts';
 import { LEVELS } from './log.ts';
 
 /** `+` and `#` are MQTT wildcards; a leading or trailing `/` makes an empty level. */
-const topicLevels = (value: string) => !/[+#]/.test(value) && !value.startsWith('/') && !value.endsWith('/') && !value.includes('//');
+const topicLevels = (value: string) =>
+  !/[+#]/.test(value) && !value.startsWith('/') && !value.endsWith('/') && !value.includes('//');
 
 export const IEEE = /^0x[0-9a-f]{16}$/;
 
@@ -35,7 +36,9 @@ export const MqttSchema = z.object({
   username: z.string().default(''),
   password: z.string().default(''),
   client_id: z.string().trim().min(1).max(128).default('aranet2mqtt'),
-  base_topic: z.string().trim().min(1).refine(topicLevels, 'must not contain + or #, or start or end with /').default('aranet'),
+  base_topic: z.string().trim().min(1).refine(topicLevels, 'must not contain + or #, or start or end with /').default(
+    'aranet',
+  ),
   /** 3 = MQTT 3.1, 4 = 3.1.1, 5 = 5.0. */
   version: z.union([z.literal(3), z.literal(4), z.literal(5)]).default(4),
   keepalive: z.number().int().min(0).max(65535).default(60),

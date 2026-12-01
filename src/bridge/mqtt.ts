@@ -8,7 +8,9 @@ import type { Logger } from '../log.ts';
 
 export function brokerUrl(cfg: Pick<MqttConfig, 'protocol' | 'host' | 'port' | 'path'>): string {
   const host = cfg.host.includes(':') && !cfg.host.startsWith('[') ? `[${cfg.host}]` : cfg.host;
-  const path = cfg.protocol === 'ws' || cfg.protocol === 'wss' ? (cfg.path.startsWith('/') ? cfg.path : `/${cfg.path}`) : '';
+  const path = cfg.protocol === 'ws' || cfg.protocol === 'wss'
+    ? (cfg.path.startsWith('/') ? cfg.path : `/${cfg.path}`)
+    : '';
   return `${cfg.protocol}://${host || 'not-configured'}:${cfg.port}${path}`;
 }
 
@@ -23,12 +25,14 @@ export function clientOptions(cfg: MqttConfig, extra: Partial<IClientOptions> = 
     clean: cfg.clean,
     connectTimeout: cfg.connect_timeout * 1000,
     reconnectPeriod: cfg.reconnect_period * 1000,
-    ...(tls ? {
-      ca: cfg.tls.ca || undefined,
-      cert: cfg.tls.cert || undefined,
-      key: cfg.tls.key || undefined,
-      rejectUnauthorized: cfg.tls.reject_unauthorized,
-    } : {}),
+    ...(tls
+      ? {
+        ca: cfg.tls.ca || undefined,
+        cert: cfg.tls.cert || undefined,
+        key: cfg.tls.key || undefined,
+        rejectUnauthorized: cfg.tls.reject_unauthorized,
+      }
+      : {}),
     ...extra,
   };
 }
@@ -94,7 +98,10 @@ export class MqttLink extends EventEmitter<LinkEvents> {
     }
     const url = brokerUrl(cfg);
     this.#logger.info(`MQTT: connecting to ${url} as ${cfg.client_id}`);
-    const client = mqtt.connect(url, clientOptions(cfg, { will: { topic: will.topic, payload: Buffer.from(will.payload), qos: 1, retain: true } }));
+    const client = mqtt.connect(
+      url,
+      clientOptions(cfg, { will: { topic: will.topic, payload: Buffer.from(will.payload), qos: 1, retain: true } }),
+    );
     this.#client = client;
     client.on('connect', () => {
       this.#connected = true;
@@ -154,15 +161,21 @@ export class MqttLink extends EventEmitter<LinkEvents> {
 export async function testConnection(cfg: MqttConfig, timeoutMs = 10_000): Promise<{ ok: boolean; message: string }> {
   if (!cfg.host) return { ok: false, message: 'Enter the broker host' };
   const url = brokerUrl(cfg);
-  const client = mqtt.connect(url, clientOptions(cfg, {
-    clientId: `${cfg.client_id}-test-${randomBytes(3).toString('hex')}`,
-    reconnectPeriod: 0,
-    connectTimeout: Math.min(cfg.connect_timeout * 1000, timeoutMs),
-    clean: true,
-  }));
+  const client = mqtt.connect(
+    url,
+    clientOptions(cfg, {
+      clientId: `${cfg.client_id}-test-${randomBytes(3).toString('hex')}`,
+      reconnectPeriod: 0,
+      connectTimeout: Math.min(cfg.connect_timeout * 1000, timeoutMs),
+      clean: true,
+    }),
+  );
   try {
     return await new Promise((resolve) => {
-      const timer = setTimeout(() => resolve({ ok: false, message: `${url} did not answer within ${Math.round(timeoutMs / 1000)} s` }), timeoutMs);
+      const timer = setTimeout(
+        () => resolve({ ok: false, message: `${url} did not answer within ${Math.round(timeoutMs / 1000)} s` }),
+        timeoutMs,
+      );
       client.once('connect', () => {
         clearTimeout(timer);
         resolve({ ok: true, message: `Connected to ${url}` });

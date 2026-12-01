@@ -6,7 +6,12 @@ import { countdown } from './format.ts';
 const JOIN_SECONDS = 254;
 
 function Chip({ tone, label, title }: { tone: 'ok' | 'warn' | 'bad' | 'idle'; label: string; title?: string }) {
-  return <span class={`chip ${tone}`} title={title}><span class="dot" aria-hidden="true" />{label}</span>;
+  return (
+    <span class={`chip ${tone}`} title={title}>
+      <span class="dot" aria-hidden="true" />
+      {label}
+    </span>
+  );
 }
 
 export function Header({ status, onChange }: { status: Status | undefined; onChange: () => Promise<void> }) {
@@ -43,15 +48,26 @@ export function Header({ status, onChange }: { status: Status | undefined; onCha
           {mqtt && (!mqtt.configured
             ? <Chip tone="warn" label="MQTT not set up" />
             : mqtt.connected
-              ? <Chip tone="ok" label={`MQTT · ${mqtt.base_topic}`} title={mqtt.url} />
-              : <Chip tone="bad" label="MQTT offline" title={mqtt.error ?? mqtt.url} />)}
+            ? <Chip tone="ok" label={`MQTT · ${mqtt.base_topic}`} title={mqtt.url} />
+            : <Chip tone="bad" label="MQTT offline" title={mqtt.error ?? mqtt.url} />)}
           {bt && (bt.state === 'running'
-            ? <Chip tone="ok" label="Bluetooth" title={bt.lastReadingAt ? `Last reading ${new Date(bt.lastReadingAt).toLocaleTimeString()}` : undefined} />
+            ? (
+              <Chip
+                tone="ok"
+                label="Bluetooth"
+                title={bt.lastReadingAt ? `Last reading ${new Date(bt.lastReadingAt).toLocaleTimeString()}` : undefined}
+              />
+            )
             : bt.state === 'error'
-              ? <Chip tone="bad" label="Bluetooth error" title={bt.message} />
-              : <Chip tone="idle" label={`Bluetooth ${bt.state}`} />)}
+            ? <Chip tone="bad" label="Bluetooth error" title={bt.message} />
+            : <Chip tone="idle" label={`Bluetooth ${bt.state}`} />)}
         </div>
-        <button type="button" class={join?.active ? 'button join active' : 'button join'} onClick={() => void toggleJoin()} disabled={busy || !status}>
+        <button
+          type="button"
+          class={join?.active ? 'button join active' : 'button join'}
+          onClick={() => void toggleJoin()}
+          disabled={busy || !status}
+        >
           {join?.active && join.end ? `Stop joining (${countdown(join.end, now)})` : 'Permit join'}
         </button>
       </div>

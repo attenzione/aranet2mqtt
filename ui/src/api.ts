@@ -36,7 +36,12 @@ export interface Status {
   commit: string;
   ieee_address: string;
   mqtt: { configured: boolean; connected: boolean; url?: string; error?: string; base_topic: string };
-  bluetooth: { state: 'stopped' | 'starting' | 'running' | 'error'; message?: string; lastReadingAt?: string; lastDiscoveryAt?: string };
+  bluetooth: {
+    state: 'stopped' | 'starting' | 'running' | 'error';
+    message?: string;
+    lastReadingAt?: string;
+    lastDiscoveryAt?: string;
+  };
   permit_join: { active: boolean; end: number | null };
   devices: DeviceStatus[];
   nearby: NearbyStatus[];
@@ -104,8 +109,10 @@ export const api = {
   saveAdvanced: (settings: AdvancedSettings) => call<{ ok: true }>('PUT', '/api/config/advanced', settings),
   permitJoin: (time: number) => call<{ time: number }>('POST', '/api/permit_join', { time }),
   discover: () => call<{ ok: true }>('POST', '/api/discover'),
-  addDevice: (name: string, friendly_name?: string) => call<{ ieee_address: string }>('POST', '/api/devices', { name, friendly_name }),
-  renameDevice: (ieee: string, friendly_name: string) => call<{ from: string; to: string }>('PATCH', `/api/devices/${encodeURIComponent(ieee)}`, { friendly_name }),
+  addDevice: (name: string, friendly_name?: string) =>
+    call<{ ieee_address: string }>('POST', '/api/devices', { name, friendly_name }),
+  renameDevice: (ieee: string, friendly_name: string) =>
+    call<{ from: string; to: string }>('PATCH', `/api/devices/${encodeURIComponent(ieee)}`, { friendly_name }),
   removeDevice: (ieee: string) => call<unknown>('DELETE', `/api/devices/${encodeURIComponent(ieee)}`),
   logs: () => call<{ entries: LogEntry[] }>('GET', '/api/logs'),
 };

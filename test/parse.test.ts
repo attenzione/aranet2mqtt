@@ -8,7 +8,9 @@ const fixture = (name: string) => readFileSync(new URL(`./fixtures/${name}`, imp
 
 describe('parseWatchLine', () => {
   it('reads real `aranet watch --passive` output and skips the banner', () => {
-    const readings = fixture('watch.jsonl').split('\n').map((line) => parseWatchLine(line)).filter((r) => r !== undefined);
+    const readings = fixture('watch.jsonl').split('\n').map((line) => parseWatchLine(line)).filter((r) =>
+      r !== undefined
+    );
     expect(readings).toHaveLength(3);
     expect(readings[0]).toEqual({
       device: 'Aranet4 4C5D6',
@@ -29,12 +31,14 @@ describe('parseWatchLine', () => {
   });
 
   it('rejects units other than °C and hPa', () => {
-    const line = '{"device":"Aranet4 1","co2":500,"temperature":70,"temperature_unit":"F","humidity":40,"pressure":1000,"pressure_unit":"hPa","battery":90,"status":"Green"}';
+    const line =
+      '{"device":"Aranet4 1","co2":500,"temperature":70,"temperature_unit":"F","humidity":40,"pressure":1000,"pressure_unit":"hPa","battery":90,"status":"Green"}';
     expect(parseWatchLine(line)).toBeUndefined();
   });
 
   it('maps an unknown status to "unknown"', () => {
-    const line = '{"device":"Aranet4 1","co2":500,"temperature":20,"humidity":40,"pressure":1000,"battery":90,"status":"Purple"}';
+    const line =
+      '{"device":"Aranet4 1","co2":500,"temperature":20,"humidity":40,"pressure":1000,"battery":90,"status":"Purple"}';
     expect(parseWatchLine(line)?.status).toBe('unknown');
   });
 });

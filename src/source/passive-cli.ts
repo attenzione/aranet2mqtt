@@ -9,7 +9,7 @@
  * Neither ever connects to a sensor, so no pairing is needed.
  */
 
-import { spawn, type ChildProcess } from 'node:child_process';
+import { type ChildProcess, spawn } from 'node:child_process';
 import { EventEmitter } from 'node:events';
 import { createInterface } from 'node:readline';
 
@@ -48,7 +48,11 @@ export class PassiveCliSource extends EventEmitter<SourceEvents> implements Read
     this.#binary = options.binary;
     this.#logger = options.logger;
     this.#spawn = options.spawn ?? spawn;
-    this.#timing = { scanInterval: options.scanInterval, listenDuration: options.listenDuration, discoveryInterval: options.discoveryInterval };
+    this.#timing = {
+      scanInterval: options.scanInterval,
+      listenDuration: options.listenDuration,
+      discoveryInterval: options.discoveryInterval,
+    };
   }
 
   get status(): SourceStatus {
@@ -72,7 +76,8 @@ export class PassiveCliSource extends EventEmitter<SourceEvents> implements Read
   }
 
   reconfigure(timing: SourceTiming): void {
-    const restart = timing.scanInterval !== this.#timing.scanInterval || timing.listenDuration !== this.#timing.listenDuration;
+    const restart = timing.scanInterval !== this.#timing.scanInterval
+      || timing.listenDuration !== this.#timing.listenDuration;
     const rediscover = timing.discoveryInterval !== this.#timing.discoveryInterval;
     this.#timing = { ...timing };
     if (this.#stopped) return;
@@ -92,7 +97,9 @@ export class PassiveCliSource extends EventEmitter<SourceEvents> implements Read
     const child = this.#spawn(this.#binary, args, { stdio: ['ignore', 'pipe', 'pipe'] });
     this.#scan = child;
     let stdout = '';
-    child.stdout?.setEncoding('utf8').on('data', (chunk: string) => { stdout += chunk; });
+    child.stdout?.setEncoding('utf8').on('data', (chunk: string) => {
+      stdout += chunk;
+    });
     this.#lines(child.stderr, (line) => this.#logger.debug(`[aranet scan] ${line}`));
     child.on('error', (err) => this.#logger.warn(`Discovery scan failed to start: ${err.message}`));
     child.on('close', (code) => {
@@ -111,8 +118,17 @@ export class PassiveCliSource extends EventEmitter<SourceEvents> implements Read
   #startWatch(): void {
     const { scanInterval, listenDuration } = this.#timing;
     const args = [
-      'watch', '--passive', '--json', '--compact', '--no-color', '--celsius', '--hpa',
-      '-i', String(scanInterval), '-T', String(listenDuration),
+      'watch',
+      '--passive',
+      '--json',
+      '--compact',
+      '--no-color',
+      '--celsius',
+      '--hpa',
+      '-i',
+      String(scanInterval),
+      '-T',
+      String(listenDuration),
     ];
     this.#logger.info(`Starting ${this.#binary} ${args.join(' ')}`);
     const child = this.#spawn(this.#binary, args, { stdio: ['ignore', 'pipe', 'pipe'] });
@@ -125,7 +141,12 @@ export class PassiveCliSource extends EventEmitter<SourceEvents> implements Read
         return;
       }
       this.#restartDelay = RESTART_MIN_MS;
-      this.#setStatus({ ...this.#status, state: 'running', message: undefined, lastReadingAt: reading.at.toISOString() });
+      this.#setStatus({
+        ...this.#status,
+        state: 'running',
+        message: undefined,
+        lastReadingAt: reading.at.toISOString(),
+      });
       this.emit('reading', reading);
     });
     this.#lines(child.stderr, (line) => this.#onWatchStderr(line));
@@ -142,7 +163,9 @@ export class PassiveCliSource extends EventEmitter<SourceEvents> implements Read
       if (this.#stopped) return;
       const delay = this.#restartDelay;
       if (delay > 0) {
-        const message = `The aranet listener exited (${signal ?? `code ${String(code)}`}); restarting in ${Math.round(delay / 1000)} s`;
+        const message = `The aranet listener exited (${signal ?? `code ${String(code)}`}); restarting in ${
+          Math.round(delay / 1000)
+        } s`;
         this.#logger.warn(message);
         this.#setStatus({ ...this.#status, state: 'error', message });
       }

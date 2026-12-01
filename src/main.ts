@@ -38,7 +38,11 @@ async function main(): Promise<void> {
   logger.info(`aranet2mqtt ${pkg.version}; configuration ${store.path}; bridge ${store.bridgeIeee}`);
 
   const { bluetooth } = store.current;
-  const timing = { scanInterval: bluetooth.scan_interval, listenDuration: bluetooth.listen_duration, discoveryInterval: bluetooth.discovery_interval };
+  const timing = {
+    scanInterval: bluetooth.scan_interval,
+    listenDuration: bluetooth.listen_duration,
+    discoveryInterval: bluetooth.discovery_interval,
+  };
   const source: ReadingSource = env.ARANET2MQTT_SOURCE === 'fake'
     ? new FakeSource({ intervalMs: bluetooth.scan_interval * 1000 })
     : new PassiveCliSource({ binary: env.ARANET_BIN ?? 'aranet', logger, ...timing });

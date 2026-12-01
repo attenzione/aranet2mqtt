@@ -2,11 +2,11 @@ import { render } from 'preact';
 import { useCallback, useEffect, useState } from 'preact/hooks';
 
 import { api, type Status } from './api.ts';
+import { Header } from './header.tsx';
 import { DevicesPage } from './pages/devices.tsx';
 import { LogsPage } from './pages/logs.tsx';
 import { MqttPage } from './pages/mqtt.tsx';
 import { SettingsPage } from './pages/settings.tsx';
-import { Header } from './header.tsx';
 import './styles.css';
 
 const PAGES = [
@@ -54,7 +54,12 @@ function App() {
       <nav class="tabs" aria-label="Sections">
         <div class="wrap">
           {PAGES.map((p) => (
-            <a key={p.id} href={`#/${p.id}`} class={page === p.id ? 'tab active' : 'tab'} aria-current={page === p.id ? 'page' : undefined}>
+            <a
+              key={p.id}
+              href={`#/${p.id}`}
+              class={page === p.id ? 'tab active' : 'tab'}
+              aria-current={page === p.id ? 'page' : undefined}
+            >
               {p.label}
             </a>
           ))}
@@ -69,7 +74,8 @@ function App() {
       </main>
       {status && (
         <footer class="wrap footer">
-          aranet2mqtt {status.version} · reports Zigbee2MQTT {status.z2m_version} · upstream aranet {status.commit} · bridge {status.ieee_address}
+          aranet2mqtt {status.version} · reports Zigbee2MQTT {status.z2m_version} · upstream aranet {status.commit}{' '}
+          · bridge {status.ieee_address}
         </footer>
       )}
     </>

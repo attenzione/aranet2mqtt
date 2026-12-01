@@ -3,7 +3,7 @@
  */
 
 import { mkdtemp, rm } from 'node:fs/promises';
-import { createServer, type AddressInfo, type Server } from 'node:net';
+import { type AddressInfo, createServer, type Server } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -67,7 +67,16 @@ beforeEach(async () => {
   const logger = new Logger({ quiet: true });
   const source = new FakeSource({ intervalMs: 3_600_000 });
   const clock = { now: Date.now() };
-  const bridge = new Bridge({ store, source, mqtt: new MqttLink(logger), logger, version: '0.1.0', commit: 'test', now: () => clock.now, availabilityCheckMs: 50 });
+  const bridge = new Bridge({
+    store,
+    source,
+    mqtt: new MqttLink(logger),
+    logger,
+    version: '0.1.0',
+    commit: 'test',
+    now: () => clock.now,
+    availabilityCheckMs: 50,
+  });
 
   const client = await mqtt.connectAsync(`mqtt://127.0.0.1:${port}`, { clientId: 'subscriber' });
   const seen = new Map<string, string>();
@@ -86,7 +95,12 @@ afterEach(async () => {
   await rm(h.dir, { recursive: true, force: true });
 });
 
-const sensorReading = (device: string, extra: Partial<typeof READING> = {}) => ({ device, ...READING, ...extra, at: new Date() });
+const sensorReading = (device: string, extra: Partial<typeof READING> = {}) => ({
+  device,
+  ...READING,
+  ...extra,
+  at: new Date(),
+});
 
 describe('bridge', () => {
   it('announces itself like a Z2M instance', async () => {
@@ -106,11 +120,18 @@ describe('bridge', () => {
 
     // Opening joining adds what was already heard, without waiting for the next broadcast.
     h.client.publish('aranet/bridge/request/permit_join', JSON.stringify({ time: 60, transaction: 'tx1' }));
-    expect(await json('aranet/bridge/response/permit_join')).toEqual({ data: { time: 60 }, status: 'ok', transaction: 'tx1' });
+    expect(await json('aranet/bridge/response/permit_join')).toEqual({
+      data: { time: 60 },
+      status: 'ok',
+      transaction: 'tx1',
+    });
     expect(await json('aranet/Aranet4 1A2B3')).toMatchObject({ co2: 812, air_quality: 'excellent' });
     expect(await json('aranet/Aranet4 1A2B3/availability')).toEqual({ state: 'online' });
     const devices = await waitFor(() => {
-      const list = JSON.parse(h.seen.get('aranet/bridge/devices') ?? '[]') as { ieee_address: string; friendly_name: string }[];
+      const list = JSON.parse(h.seen.get('aranet/bridge/devices') ?? '[]') as {
+        ieee_address: string;
+        friendly_name: string;
+      }[];
       return list.length === 2 ? list : undefined;
     });
     expect(devices[1]).toMatchObject({ ieee_address: deviceIeee('Aranet4 1A2B3'), friendly_name: 'Aranet4 1A2B3' });
@@ -126,7 +147,10 @@ describe('bridge', () => {
     await waitFor(() => h.bridge.status().devices.length === 2 || undefined);
     await waitFor(() => h.seen.has('aranet/Aranet4 4C5D6') || undefined);
     const reloaded = await ConfigStore.load(h.store.path);
-    expect(Object.values(reloaded.current.devices).map((d) => d.ble_name).sort()).toEqual(['Aranet4 1A2B3', 'Aranet4 4C5D6']);
+    expect(Object.values(reloaded.current.devices).map((d) => d.ble_name).sort()).toEqual([
+      'Aranet4 1A2B3',
+      'Aranet4 4C5D6',
+    ]);
   });
 
   it('renames: moves the state and clears the old retained topics', async () => {
@@ -135,7 +159,10 @@ describe('bridge', () => {
     await json('aranet/Aranet4 1A2B3');
 
     h.client.publish('aranet/bridge/request/device/rename', JSON.stringify({ from: 'Aranet4 1A2B3', to: 'Bedroom' }));
-    expect(await json('aranet/bridge/response/device/rename')).toMatchObject({ status: 'ok', data: { from: 'Aranet4 1A2B3', to: 'Bedroom' } });
+    expect(await json('aranet/bridge/response/device/rename')).toMatchObject({
+      status: 'ok',
+      data: { from: 'Aranet4 1A2B3', to: 'Bedroom' },
+    });
     expect(await json('aranet/Bedroom')).toMatchObject({ co2: 812 });
     await waitFor(() => h.seen.get('aranet/Aranet4 1A2B3') === '');
   });
@@ -145,7 +172,9 @@ describe('bridge', () => {
     h.source.emitReading(sensorReading('Aranet4 1A2B3'));
     await json('aranet/Aranet4 1A2B3');
     let count = 0;
-    h.client.on('message', (topic) => { if (topic === 'aranet/Aranet4 1A2B3') count++; });
+    h.client.on('message', (topic) => {
+      if (topic === 'aranet/Aranet4 1A2B3') count++;
+    });
     h.source.emitReading(sensorReading('Aranet4 1A2B3'));
     h.source.emitReading(sensorReading('Aranet4 1A2B3', { co2: 900 }));
     await waitFor(() => (JSON.parse(h.seen.get('aranet/Aranet4 1A2B3')!) as { co2: number }).co2 === 900);
@@ -164,14 +193,19 @@ describe('bridge', () => {
     expect(await json('aranet/bridge/info')).toMatchObject({ version: '2.14.2' });
     const { bluetooth, availability, log_level } = h.store.current;
     await h.bridge.applyAdvanced({ bluetooth, availability, log_level, z2m_version: '2.0.0' });
-    await waitFor(() => (JSON.parse(h.seen.get('aranet/bridge/info')!) as { version: string }).version === '2.0.0' || undefined);
+    await waitFor(() =>
+      (JSON.parse(h.seen.get('aranet/bridge/info')!) as { version: string }).version === '2.0.0' || undefined
+    );
     expect(h.bridge.status().z2m_version).toBe('2.0.0');
   });
 
   it('answers unsupported requests at once with an error', async () => {
     await json('aranet/bridge/state');
     h.client.publish('aranet/bridge/request/device/ota_update/check', JSON.stringify({ id: 'x', transaction: 7 }));
-    expect(await json('aranet/bridge/response/device/ota_update/check')).toMatchObject({ status: 'error', transaction: 7 });
+    expect(await json('aranet/bridge/response/device/ota_update/check')).toMatchObject({
+      status: 'error',
+      transaction: 7,
+    });
   });
 
   it('removes a device and its retained topics', async () => {
@@ -187,8 +221,16 @@ describe('bridge', () => {
   it('matches a reading reported by address once a scan has named the sensor', async () => {
     await h.bridge.addDevice('Aranet4 1A2B3');
     h.source.discover = () => {};
-    h.source.emit('sighting', { name: 'Aranet4 1A2B3', address: 'C0:FF:EE:00:00:01', rssi: null, model: 'Aranet4', at: new Date() });
-    await waitFor(() => h.store.current.devices[deviceIeee('Aranet4 1A2B3')]?.address === 'C0:FF:EE:00:00:01' || undefined);
+    h.source.emit('sighting', {
+      name: 'Aranet4 1A2B3',
+      address: 'C0:FF:EE:00:00:01',
+      rssi: null,
+      model: 'Aranet4',
+      at: new Date(),
+    });
+    await waitFor(() =>
+      h.store.current.devices[deviceIeee('Aranet4 1A2B3')]?.address === 'C0:FF:EE:00:00:01' || undefined
+    );
     h.source.emitReading(sensorReading('c0:ff:ee:00:00:01'));
     expect(await json('aranet/Aranet4 1A2B3')).toMatchObject({ co2: 812 });
   });

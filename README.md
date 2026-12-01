@@ -104,6 +104,7 @@ The [Publish](.github/workflows/publish.yml) workflow builds the image for arm64
 ```sh
 pnpm install
 pnpm test          # parsers, payloads (checked against ../homey-z2m's parser if present), the bridge on an in-process broker
+pnpm format        # dprint; CI fails a pull request that isn't formatted (pnpm format:check)
 pnpm lint && pnpm typecheck
 pnpm build         # dist/server and dist/ui
 

@@ -41,7 +41,9 @@ export function LogsPage() {
         </div>
       </div>
       <div class="logs" role="log">
-        {shown.length === 0 && <p class="muted">Nothing logged at this level yet. The level saved under Settings decides what is kept.</p>}
+        {shown.length === 0 && (
+          <p class="muted">Nothing logged at this level yet. The level saved under Settings decides what is kept.</p>
+        )}
         {shown.map((e, i) => (
           <div key={i} class={`log ${e.level}`}>
             <time>{new Date(e.time).toLocaleTimeString()}</time>

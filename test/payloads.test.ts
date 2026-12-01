@@ -2,9 +2,9 @@ import { existsSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
-import { ConfigSchema } from '../src/config.ts';
 import { deviceIeee } from '../src/bridge/ids.ts';
 import { AIR_QUALITY, ARANET4_EXPOSES, bridgeDevices, bridgeInfo, statePayload } from '../src/bridge/payloads.ts';
+import { ConfigSchema } from '../src/config.ts';
 
 const coordinator = '0x0123456789abcdef';
 const ieee = deviceIeee('Aranet4 1A2B3');
@@ -33,9 +33,13 @@ describe('bridge/info', () => {
 
   it('reports a Zigbee2MQTT version, and its own as the coordinator revision', () => {
     expect(info.version).toBe('2.14.2');
-    expect(info).toMatchObject({ coordinator: { type: 'aranet2mqtt', meta: { revision: '0.1.0', aranet_cli_commit: 'e6410de' } } });
+    expect(info).toMatchObject({
+      coordinator: { type: 'aranet2mqtt', meta: { revision: '0.1.0', aranet_cli_commit: 'e6410de' } },
+    });
     const custom = ConfigSchema.parse({ ...config, bridge: { ...config.bridge, version: '2.0.0' } });
-    expect(bridgeInfo({ version: '0.1.0', commit: 'x', config: custom, permitJoinEnd: undefined }).version).toBe('2.0.0');
+    expect(bridgeInfo({ version: '0.1.0', commit: 'x', config: custom, permitJoinEnd: undefined }).version).toBe(
+      '2.0.0',
+    );
   });
 
   it('accepts only version numbers as the reported version', () => {
@@ -55,9 +59,10 @@ describe('bridge/info', () => {
 describe('air quality', () => {
   const at = new Date(0);
   const level = (status: 'green' | 'yellow' | 'red' | 'error' | 'unknown') =>
-    statePayload({ device: 'x', co2: 500, temperature: 20, humidity: 40, pressure: 1000, battery: 90, status, at }, at).air_quality;
+    statePayload({ device: 'x', co2: 500, temperature: 20, humidity: 40, pressure: 1000, battery: 90, status, at }, at)
+      .air_quality;
 
-  it('maps the traffic light onto Z2M\'s ladder, from the good end', () => {
+  it("maps the traffic light onto Z2M's ladder, from the good end", () => {
     expect([level('green'), level('yellow'), level('red')]).toEqual(['excellent', 'moderate', 'poor']);
   });
 
@@ -75,11 +80,23 @@ describe('air quality', () => {
 describe('state', () => {
   it('rounds float noise and uses Z2M property names', () => {
     const payload = statePayload({
-      device: 'Aranet4 1A2B3', co2: 812, temperature: 22.399999618530273, humidity: 41, pressure: 1009.2999877929688,
-      battery: 93, status: 'green', at: new Date(0),
+      device: 'Aranet4 1A2B3',
+      co2: 812,
+      temperature: 22.399999618530273,
+      humidity: 41,
+      pressure: 1009.2999877929688,
+      battery: 93,
+      status: 'green',
+      at: new Date(0),
     }, new Date('2026-11-25T20:00:00Z'));
     expect(payload).toEqual({
-      co2: 812, temperature: 22.4, humidity: 41, pressure: 1009.3, air_quality: 'excellent', battery: 93, last_seen: '2026-11-25T20:00:00.000Z',
+      co2: 812,
+      temperature: 22.4,
+      humidity: 41,
+      pressure: 1009.3,
+      air_quality: 'excellent',
+      battery: 93,
+      last_seen: '2026-11-25T20:00:00.000Z',
     });
   });
 });
@@ -94,11 +111,26 @@ describe.runIf(existsSync(homeyZ2m))('homey-z2m accepts the bridge topics', () =
   it('parses bridge/info and bridge/devices without warnings', async () => {
     const guards = await import(homeyZ2m.href) as {
       parseBridgeInfo: (v: unknown) => { coordinator: { ieee_address: string }; availability: { enabled: boolean } };
-      parseDevices: (v: unknown, warn: (m: string) => void) => { ieee_address: string; type: string; interview_state: string; definition?: { exposes: { name?: string }[] } }[];
+      parseDevices: (
+        v: unknown,
+        warn: (m: string) => void,
+      ) => {
+        ieee_address: string;
+        type: string;
+        interview_state: string;
+        definition?: { exposes: { name?: string }[] };
+      }[];
     };
     const warnings: string[] = [];
-    const info = guards.parseBridgeInfo(JSON.parse(JSON.stringify(bridgeInfo({ version: '0.1.0', commit: 'x', config, permitJoinEnd: Date.now() + 60_000 }))));
-    const devices = guards.parseDevices(JSON.parse(JSON.stringify(bridgeDevices(coordinator, config.devices))), (m) => warnings.push(m));
+    const info = guards.parseBridgeInfo(
+      JSON.parse(
+        JSON.stringify(bridgeInfo({ version: '0.1.0', commit: 'x', config, permitJoinEnd: Date.now() + 60_000 })),
+      ),
+    );
+    const devices = guards.parseDevices(
+      JSON.parse(JSON.stringify(bridgeDevices(coordinator, config.devices))),
+      (m) => warnings.push(m),
+    );
 
     expect(warnings).toEqual([]);
     expect(info.coordinator.ieee_address).toBe(coordinator);
@@ -106,13 +138,23 @@ describe.runIf(existsSync(homeyZ2m))('homey-z2m accepts the bridge topics', () =
     expect(devices.map((d) => d.type)).toEqual(['Coordinator', 'EndDevice']);
     const sensor = devices[1]!;
     expect(sensor.interview_state).toBe('SUCCESSFUL');
-    expect(sensor.definition?.exposes.map((e) => e.name)).toEqual(['co2', 'temperature', 'humidity', 'pressure', 'air_quality', 'battery']);
+    expect(sensor.definition?.exposes.map((e) => e.name)).toEqual([
+      'co2',
+      'temperature',
+      'humidity',
+      'pressure',
+      'air_quality',
+      'battery',
+    ]);
   });
 
   const names = new URL('../../homey-z2m/lib/mapping/names.ts', import.meta.url);
-  it.runIf(existsSync(names))('maps air_quality onto Homey\'s air quality level', async () => {
+  it.runIf(existsSync(names))("maps air_quality onto Homey's air quality level", async () => {
     const { enumByName } = await import(names.href) as {
-      enumByName: (name: string, values: readonly (string | number)[]) => { capability: string; map: Record<string, string>; values: { id: string }[] } | undefined;
+      enumByName: (
+        name: string,
+        values: readonly (string | number)[],
+      ) => { capability: string; map: Record<string, string>; values: { id: string }[] } | undefined;
     };
     const expose = ARANET4_EXPOSES.find((e) => e.name === 'air_quality')!;
     const target = enumByName('air_quality', expose.values as string[]);
