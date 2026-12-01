@@ -89,11 +89,13 @@ docker save aranet2mqtt:<version> | gzip -1 | ssh <pi> 'gunzip | sudo docker loa
 ## Release
 
 1. Bump `version` in `package.json` and merge it to main.
-2. Tag that commit and push the tag:
+2. Wait for CI on main to finish, then tag that commit and push the tag:
 
    ```sh
    git tag v<version> && git push origin v<version>
    ```
+
+   CI on main saves the Docker layer cache that Publish builds from. A tag pushed before CI finishes still publishes, but each platform builds from scratch, compiling the `aranet` CLI again.
 
 The [Publish](.github/workflows/publish.yml) workflow builds the image for arm64 and amd64 and pushes `<version>`, `<major>.<minor>` and `latest` to Docker Hub and ghcr.io. It stops if the tag isn't `v` plus the version in `package.json`. To republish a release, run the workflow by hand from its tag.
 

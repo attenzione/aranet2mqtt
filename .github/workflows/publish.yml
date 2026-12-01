@@ -44,8 +44,10 @@ jobs:
       matrix:
         include:
           - platform: linux/amd64
+            arch: amd64
             runner: ubuntu-24.04
           - platform: linux/arm64
+            arch: arm64
             runner: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v7
@@ -85,8 +87,8 @@ jobs:
             ${{ env.IMAGE }}
             ${{ env.GHCR_IMAGE }}
 
-      # Reads the layer cache CI keeps on main (amd64 only). Writes none: a
-      # cache saved from a tag can't be read by the next tag.
+      # Reads the layer cache CI keeps on main for this platform. Writes none:
+      # a cache saved from a tag can't be read by the next tag.
       - id: build
         uses: docker/build-push-action@v7
         with:
@@ -95,7 +97,7 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           annotations: ${{ steps.meta.outputs.annotations }}
           outputs: type=image,"name=${{ env.IMAGE }},${{ env.GHCR_IMAGE }}",push-by-digest=true,name-canonical=true,push=true
-          cache-from: type=gha
+          cache-from: type=gha,scope=linux-${{ matrix.arch }}
 
       - name: Save the digest
         env:

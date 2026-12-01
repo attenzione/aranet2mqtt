@@ -5,6 +5,8 @@
 #
 # Also runs on main after a merge, so the Docker layer cache lives on main and
 # new pull requests start from it instead of compiling the aranet CLI again.
+# On main the image is also built for arm64, on an arm runner, because the
+# Publish workflow reads this cache for both platforms when it builds a release.
 name: CI
 
 on:
@@ -52,11 +54,17 @@ jobs:
       - run: pnpm test
       - run: pnpm build
 
+  # Pull requests build amd64 only; main builds arm64 as well.
   docker:
-    name: Docker image
+    name: Docker image (${{ matrix.arch }})
     if: ${{ !github.event.pull_request.draft }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
     timeout-minutes: 30
+    strategy:
+      # One platform failing doesn't cancel the other and lose its cache.
+      fail-fast: false
+      matrix:
+        arch: ${{ fromJSON(github.event_name == 'push' && '["amd64", "arm64"]' || '["amd64"]') }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -64,15 +72,16 @@ jobs:
 
       - uses: docker/setup-buildx-action@v4
 
-      # Built for the runner's platform (amd64): it checks the Dockerfile and
-      # the Rust build without emulating the Pi's arm64.
+      # Built natively on the runner, without emulation. Each platform has its
+      # own cache scope: two builds saving to one scope replace each other.
       - uses: docker/build-push-action@v7
         with:
           context: .
+          platforms: linux/${{ matrix.arch }}
           load: true
           tags: aranet2mqtt:ci
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=linux-${{ matrix.arch }}
+          cache-to: type=gha,scope=linux-${{ matrix.arch }},mode=max
 
       - name: Smoke test
         run: |
