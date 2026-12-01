@@ -13,7 +13,13 @@ import { z } from 'zod';
 import type { Bridge } from '../bridge/bridge.ts';
 import { testConnection } from '../bridge/mqtt.ts';
 import {
-  AvailabilitySchema, BluetoothSchema, describeIssues, MqttSchema, UserError, type ConfigStore, type MqttConfig,
+  AvailabilitySchema,
+  BluetoothSchema,
+  type ConfigStore,
+  describeIssues,
+  type MqttConfig,
+  MqttSchema,
+  UserError,
 } from '../config.ts';
 import { LEVELS, type Logger } from '../log.ts';
 
@@ -109,7 +115,10 @@ export async function createWebServer(options: WebOptions): Promise<FastifyInsta
   });
 
   app.post('/api/devices', async (request) => {
-    const { name, friendly_name } = parse(z.object({ name: z.string().min(1), friendly_name: z.string().optional() }), request.body);
+    const { name, friendly_name } = parse(
+      z.object({ name: z.string().min(1), friendly_name: z.string().optional() }),
+      request.body,
+    );
     const [ieee] = await bridge.addDevice(name, friendly_name);
     return { ieee_address: ieee };
   });

@@ -6,8 +6,8 @@
  */
 
 import type { Config, DeviceConfig } from '../config.ts';
-import { brokerUrl } from './mqtt.ts';
 import type { AranetStatus, Reading } from '../source/types.ts';
+import { brokerUrl } from './mqtt.ts';
 
 export type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
 export type JsonObject = Record<string, Json>;
@@ -16,19 +16,64 @@ const READ = 1; // access bit: published in the state
 
 /** Exposes of an Aranet4, named as Z2M names the same measurements on Zigbee sensors. */
 export const ARANET4_EXPOSES: JsonObject[] = [
-  { type: 'numeric', name: 'co2', property: 'co2', label: 'CO2', access: READ, unit: 'ppm', description: 'The measured CO2 (carbon dioxide) value' },
-  { type: 'numeric', name: 'temperature', property: 'temperature', label: 'Temperature', access: READ, unit: '°C', description: 'Measured temperature value' },
-  { type: 'numeric', name: 'humidity', property: 'humidity', label: 'Humidity', access: READ, unit: '%', description: 'Measured relative humidity' },
-  { type: 'numeric', name: 'pressure', property: 'pressure', label: 'Pressure', access: READ, unit: 'hPa', description: 'The measured atmospheric pressure' },
+  {
+    type: 'numeric',
+    name: 'co2',
+    property: 'co2',
+    label: 'CO2',
+    access: READ,
+    unit: 'ppm',
+    description: 'The measured CO2 (carbon dioxide) value',
+  },
+  {
+    type: 'numeric',
+    name: 'temperature',
+    property: 'temperature',
+    label: 'Temperature',
+    access: READ,
+    unit: '°C',
+    description: 'Measured temperature value',
+  },
+  {
+    type: 'numeric',
+    name: 'humidity',
+    property: 'humidity',
+    label: 'Humidity',
+    access: READ,
+    unit: '%',
+    description: 'Measured relative humidity',
+  },
+  {
+    type: 'numeric',
+    name: 'pressure',
+    property: 'pressure',
+    label: 'Pressure',
+    access: READ,
+    unit: 'hPa',
+    description: 'The measured atmospheric pressure',
+  },
   // Z2M's air quality level: the ladder's words, from the good end, as for its
   // three-step CO2 devices (homey-z2m docs/air-quality.md). Not a name of our own.
   {
-    type: 'enum', name: 'air_quality', property: 'air_quality', label: 'Air quality', access: READ,
-    values: ['excellent', 'moderate', 'poor', 'unknown'], description: 'Measured air quality',
+    type: 'enum',
+    name: 'air_quality',
+    property: 'air_quality',
+    label: 'Air quality',
+    access: READ,
+    values: ['excellent', 'moderate', 'poor', 'unknown'],
+    description: 'Measured air quality',
   },
   {
-    type: 'numeric', name: 'battery', property: 'battery', label: 'Battery', access: READ, unit: '%',
-    value_min: 0, value_max: 100, category: 'diagnostic', description: 'Remaining battery in %',
+    type: 'numeric',
+    name: 'battery',
+    property: 'battery',
+    label: 'Battery',
+    access: READ,
+    unit: '%',
+    value_min: 0,
+    value_max: 100,
+    category: 'diagnostic',
+    description: 'Remaining battery in %',
   },
 ];
 
@@ -53,7 +98,12 @@ export function definitionFor(model: string): JsonObject | null {
 /** Z2M 2.x sends `interview_state`, plus the two flags it deprecated, for older clients. */
 const INTERVIEWED = { interview_state: 'SUCCESSFUL', interview_completed: true, interviewing: false } as const;
 
-const NO_CLUSTERS: JsonObject = { bindings: [], configured_reportings: [], clusters: { input: [], output: [] }, scenes: [] };
+const NO_CLUSTERS: JsonObject = {
+  bindings: [],
+  configured_reportings: [],
+  clusters: { input: [], output: [] },
+  scenes: [],
+};
 
 export function deviceEntry(ieee: string, device: DeviceConfig): JsonObject {
   const definition = definitionFor(device.model);
@@ -129,7 +179,9 @@ export function bridgeInfo({ version, commit, config, permitJoinEnd }: InfoInput
       mqtt: { base_topic: mqtt.base_topic, server: brokerUrl(mqtt), client_id: mqtt.client_id, version: mqtt.version },
       availability: { enabled: true, active: { timeout: minutes }, passive: { timeout: minutes } },
       advanced: { last_seen: 'ISO_8601', log_level },
-      devices: Object.fromEntries(Object.entries(devices).map(([ieee, d]) => [ieee, { friendly_name: d.friendly_name }])),
+      devices: Object.fromEntries(
+        Object.entries(devices).map(([ieee, d]) => [ieee, { friendly_name: d.friendly_name }]),
+      ),
     },
     config_schema: {},
   };

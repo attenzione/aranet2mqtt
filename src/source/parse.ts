@@ -34,7 +34,9 @@ export function parseWatchLine(line: string, now: Date = new Date()): Reading | 
   }
   if (!isRecord(value) || typeof value.device !== 'string' || !value.device) return undefined;
   const { co2, temperature, humidity, pressure, battery } = value;
-  if (!finite(co2) || !finite(temperature) || !finite(humidity) || !finite(pressure) || !finite(battery)) return undefined;
+  if (!finite(co2) || !finite(temperature) || !finite(humidity) || !finite(pressure) || !finite(battery)) {
+    return undefined;
+  }
   // We always pass --celsius --hpa; anything else means the CLI changed under us.
   if (value.temperature_unit !== undefined && value.temperature_unit !== 'C') return undefined;
   if (value.pressure_unit !== undefined && value.pressure_unit !== 'hPa') return undefined;
