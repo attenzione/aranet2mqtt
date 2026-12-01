@@ -1,5 +1,6 @@
-# Checks every pull request: the code (lint, types, tests, build) and the
-# Docker image (builds, the aranet CLI runs, the app answers /api/health).
+# Checks every pull request: the code (formatting, lint, types, tests, build)
+# and the Docker image (builds, the aranet CLI runs, the app answers
+# /api/health).
 #
 # Draft pull requests are skipped; marking one ready for review runs the checks.
 #
@@ -29,7 +30,7 @@ concurrency:
 
 jobs:
   check:
-    name: Lint, typecheck, test, build
+    name: Format, lint, typecheck, test, build
     if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -48,6 +49,7 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
       - run: pnpm lint
       - run: pnpm lint:md
       - run: pnpm typecheck
