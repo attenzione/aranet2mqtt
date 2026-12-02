@@ -1,0 +1,1 @@
+- chore: update @fastify/static (10.1.12 → 11.0.0) (#15)

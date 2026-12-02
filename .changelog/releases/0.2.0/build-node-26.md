@@ -1,0 +1,3 @@
+- build: the Docker image runs Node 26 (LTS) instead of Node 22 (#3)
+  - Node 22 reaches end of life in April 2027.
+  - CI tests on Node 26 too.

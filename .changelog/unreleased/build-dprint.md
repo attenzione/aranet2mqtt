@@ -1,0 +1,4 @@
+- build: format the code, configuration and docs with dprint (#18, #19)
+  - Standard settings, except single quotes in TypeScript (JSX attributes keep double quotes): TypeScript, JSON, Markdown, CSS, HTML and YAML.
+  - `pnpm format` formats everything, and CI fails a pull request with an unformatted file (`pnpm format:check`).
+  - The plugins are npm devDependencies, so Dependabot updates them along with the other development tools, and `pnpm format` doesn't download them.

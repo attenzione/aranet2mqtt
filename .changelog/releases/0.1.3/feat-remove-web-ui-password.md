@@ -1,0 +1,3 @@
+- feat!: the web UI has no password, and `ARANET2MQTT_PASSWORD` is ignored
+  - Like Zigbee2MQTT's frontend, access control belongs in front of the port: a reverse proxy with authentication, or a firewall.
+  - The broker password is still never sent to the browser.

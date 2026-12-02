@@ -32,6 +32,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@attenzione/shipitto": "1.0.0",
     "@dprint/json": "^0.26.0",
     "@dprint/markdown": "^0.29.1",
     "@dprint/typescript": "^0.101.0",

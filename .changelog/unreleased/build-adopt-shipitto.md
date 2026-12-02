@@ -1,0 +1,4 @@
+- build: adopt shipitto for changelog fragments, pull requests and releases
+  - Every pull request adds a fragment under `.changelog/unreleased/`, and a check fails one that adds none or whose title has no type. Dependabot pull requests get theirs from a workflow.
+  - `CHANGELOG.md` is rebuilt from the tags, one section per version from 0.1.2 to 0.3.2. The day-by-day changelog is archived under `.changelog/archive/`.
+  - The README's Release section describes the shipitto flow.

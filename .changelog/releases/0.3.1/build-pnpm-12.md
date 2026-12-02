@@ -1,0 +1,2 @@
+- build: the project and the Docker image build with pnpm 12.23.0 instead of 11.22.0 (#12)
+  - `pnpm-lock.yaml` now also pins pnpm itself, with integrity hashes.

@@ -1,0 +1,1 @@
+- chore: update rust (1.99-alpine → 1.100-alpine) (#13)

@@ -201,6 +201,9 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
+      '@attenzione/shipitto':
+        specifier: 1.0.0
+        version: 1.0.0
       '@dprint/json':
         specifier: ^0.26.0
         version: 0.26.0
@@ -257,6 +260,11 @@ importers:
         version: 5.1.2(@types/node@26.6.11)(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1))
 
 packages:
+
+  '@attenzione/shipitto@1.0.0':
+    resolution: {integrity: sha512-YYHzaZiDTaQzu88TEzaTuWSBHQiN09RX9dApsfzKM1WRif4axPsiZ8zKyzsYf5tLMywnik5ZoTN8wreZtxJvyA==}
+    engines: {node: '>=22'}
+    hasBin: true
 
   '@babel/code-frame@7.29.7':
     resolution: {integrity: sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw==}
@@ -2140,6 +2148,8 @@ packages:
     resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
 snapshots:
+
+  '@attenzione/shipitto@1.0.0': {}
 
   '@babel/code-frame@7.29.7':
     dependencies:
