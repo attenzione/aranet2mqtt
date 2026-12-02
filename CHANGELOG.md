@@ -9,6 +9,12 @@ carrying its type as a prefix, and this project adheres to [Semantic Versioning]
 
 _Incoming fragments: see [.changelog/unreleased/](.changelog/unreleased/)_
 
+## [0.3.3] - 2026-12-03
+
+- build: adopt shipitto for changelog fragments, pull requests and releases (#20)
+- build: format the code, configuration and docs with dprint (#18, #19)
+- ci: CI on main builds the arm64 Docker image too and saves its layer cache, so a release doesn't compile the `aranet` CLI from scratch (#17)
+
 ## [0.3.2] - 2026-12-01
 
 - chore: update @fastify/static (10.1.12 → 11.0.0) (#15)
