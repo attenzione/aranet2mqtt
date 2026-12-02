@@ -1,0 +1,1 @@
+- chore: update rust (1.90-slim-bookworm → 1.99-slim-bookworm) (#1)

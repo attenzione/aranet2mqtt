@@ -1,0 +1,4 @@
+- chore: update dependencies (3) (#14)
+  - @types/node (26.6.10 → 26.6.11)
+  - vite (8.3.8 → 8.4.0)
+  - vitest (5.1.1 → 5.1.2)

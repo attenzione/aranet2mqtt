@@ -5,3 +5,20 @@
 allowBuilds:
   dprint: false
   esbuild: false
+minimumReleaseAgeExclude:
+  - "@attenzione/shipitto@1.0.0"
+permissions:
+  "@attenzione/shipitto":
+    skills: [
+      changelog-fragment,
+      commit,
+      dependency-fragment,
+      git-audit,
+      pull-request,
+      push,
+      release-it,
+      shipitto-setup,
+    ]
+skills:
+  dirs:
+    - .claude/skills

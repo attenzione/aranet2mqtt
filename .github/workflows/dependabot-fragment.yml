@@ -1,0 +1,20 @@
+name: Dependabot fragment
+
+# Writes and commits the changelog fragment for each Dependabot pull request.
+
+on:
+  pull_request_target:
+    branches: [main]
+    # `@dependabot recreate` force-pushes over the fragment commit, so it has to be added again.
+    types: [opened, reopened, synchronize]
+
+jobs:
+  changelog:
+    uses: attenzione/shipitto/.github/workflows/dependabot.yml@v1
+    permissions:
+      contents: write
+      pull-requests: read
+    # Optional. A push made with this token, unlike one made with GITHUB_TOKEN, runs the pull
+    # request's checks on the fragment commit. Store it in the Dependabot and the Actions secrets.
+    secrets:
+      token: ${{ secrets.CHANGELOG_TOKEN }}

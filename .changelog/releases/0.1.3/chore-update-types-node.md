@@ -1,0 +1,1 @@
+- chore: update @types/node (22.20.5 → 22.20.6)

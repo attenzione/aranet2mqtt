@@ -1,0 +1,1 @@
+- chore: the repository has a Sponsor button: GitHub Sponsors and Ko-fi (#5, #6)

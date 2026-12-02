@@ -1,0 +1,1 @@
+- ci: Dependabot checks the npm packages and the Docker base images weekly

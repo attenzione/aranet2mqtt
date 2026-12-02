@@ -1,0 +1,3 @@
+- ci: check every pull request: lint, typecheck, tests, build, and a smoke-tested Docker image (#2)
+  - Drafts are skipped until marked ready for review.
+  - Dependabot also keeps the workflow's actions current, and runs on Fridays at 05:00 UTC.

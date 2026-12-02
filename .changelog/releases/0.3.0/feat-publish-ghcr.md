@@ -1,0 +1,3 @@
+- feat: publish the Docker image to GitHub's container registry as `ghcr.io/attenzione/aranet2mqtt` too (#9)
+  - Same tags and platforms as on Docker Hub.
+  - It has no anonymous pull limits and needs no Docker Hub account.

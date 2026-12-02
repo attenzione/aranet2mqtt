@@ -5,5 +5,13 @@
     "MD060": { "style": "aligned" } // tables with aligned pipes
   },
   "globs": ["**/*.md"],
-  "gitignore": true
+  "gitignore": true,
+  "overrides": [
+    {
+      // Changelog fragments are bare bullet lists, without a heading.
+      "filter": [".changelog/**/*.md"],
+      "config": { "MD041": false },
+      "combine": "merge"
+    }
+  ]
 }

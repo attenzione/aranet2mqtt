@@ -6,7 +6,8 @@ dist/
 data/
 
 # Local-only
-.claude/settings.local.json
+.claude/
+CLAUDE.md
 
 # OS
 .DS_Store

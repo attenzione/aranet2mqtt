@@ -1,0 +1,4 @@
+- ci: CI on main builds the arm64 Docker image too and saves its layer cache, so a release doesn't compile the `aranet` CLI from scratch (#17)
+  - Until now only amd64 had a cache: for 0.3.2, the arm64 build took about 5 minutes, while amd64 took 37 seconds.
+  - Pull requests still build amd64 only.
+  - The README's Release steps say to wait for CI on main before pushing the tag.

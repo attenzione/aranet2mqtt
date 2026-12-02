@@ -1,0 +1,5 @@
+- feat: publish the Docker image to Docker Hub as `axeriano/aranet2mqtt`, for arm64 and amd64, on every version tag (#7)
+  - A tag `v1.2.3` publishes `1.2.3`, `1.2` and `latest`.
+  - amd64 is new; until now the image was built for arm64 only.
+  - The tag must be `v` plus the `version` in `package.json`, or the Publish workflow stops. The README's new Release section has the steps.
+  - The README's `docker run` and Compose examples use the published image instead of a locally built `aranet2mqtt:<version>`; building it yourself still works.

@@ -1,0 +1,4 @@
+- build: base the Docker image on Alpine instead of Debian bookworm, without npm (#8)
+  - npm, npx, corepack and yarn are removed from the image; the app never runs them.
+  - Docker Scout's count for the arm64 image drops from 13 high, 20 medium and 42 low to 1 high: musl, fixed upstream in 1.2.6-r6 but not yet in Alpine 3.24's repository.
+  - Tested on the Pi: both sensors read over Bluetooth and published to MQTT.

@@ -88,11 +88,20 @@ docker save aranet2mqtt:<version> | gzip -1 | ssh <pi> 'gunzip | sudo docker loa
 
 ## Release
 
-1. Bump `version` in `package.json` and merge it to main.
-2. Wait for CI on main to finish, then tag that commit and push the tag:
+Releases are cut with [shipitto](https://github.com/attenzione/shipitto). Every pull request adds a changelog fragment under [.changelog/unreleased/](.changelog/unreleased/), and a release folds them into [CHANGELOG.md](CHANGELOG.md). Claude's `release-it` skill runs these steps when asked to "release it".
+
+1. On an up-to-date main, write the release, then open its pull request from a `release/<version>` branch with the `release` label:
 
    ```sh
-   git tag v<version> && git push origin v<version>
+   pnpm exec shipitto release <patch|minor|major>
+   ```
+
+   This bumps `version` in `package.json`, adds the version's section to `CHANGELOG.md` and moves the fragments to `.changelog/releases/<version>/`.
+2. Merge the pull request and wait for CI on main to finish. Then tag the merge commit, push the tag and publish the GitHub Release:
+
+   ```sh
+   git tag -a v<version> <merge commit> -m "Release v<version>" && git push origin v<version>
+   gh release create v<version> --verify-tag --title v<version> --generate-notes
    ```
 
    CI on main saves the Docker layer cache that Publish builds from. A tag pushed before CI finishes still publishes, but each platform builds from scratch, compiling the `aranet` CLI again.
