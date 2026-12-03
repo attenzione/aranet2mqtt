@@ -202,8 +202,8 @@ importers:
         version: 4.6.7
     devDependencies:
       '@attenzione/shipitto':
-        specifier: 1.0.0
-        version: 1.0.0
+        specifier: 1.1.1
+        version: 1.1.1
       '@dprint/json':
         specifier: ^0.26.0
         version: 0.26.0
@@ -261,8 +261,8 @@ importers:
 
 packages:
 
-  '@attenzione/shipitto@1.0.0':
-    resolution: {integrity: sha512-YYHzaZiDTaQzu88TEzaTuWSBHQiN09RX9dApsfzKM1WRif4axPsiZ8zKyzsYf5tLMywnik5ZoTN8wreZtxJvyA==}
+  '@attenzione/shipitto@1.1.1':
+    resolution: {integrity: sha512-HGFXJyhnXmIcV74rOmxeu+NCgDgOwLk9rJD81eo80sqai3TWumhTsEdvW9j/0Y0SyzTZfgHBxt7Zn+gBDlxWiA==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -1920,6 +1920,10 @@ packages:
     resolution: {integrity: sha512-yDPMNjp4WyfYBkHnjIRLfca1i6KMyGCtsVgoKe/z1+6vukgaENdgGBZt+ZmKPc4gavvEZ5OgHfHdrazhgNyG7w==}
     engines: {node: '>=12'}
 
+  strip-json-comments@5.1.0:
+    resolution: {integrity: sha512-ErcwpJBYr8EfX/Br7JauOIGXoRE92w0hVtuS9j92UFgbATxA+WRSIZksSUDzEeItfWB/0QCEprTZT55RSINUHQ==}
+    engines: {node: '>=22'}
+
   thread-stream@4.2.1:
     resolution: {integrity: sha512-Stg6edJXC/6/xqGwSXwFokrUhChJ18amEjpKH89WrQQ0oVFDF+pUUcTpiwWhFUrE89Vf16FBOlwhaw+lescxMQ==}
     engines: {node: '>=20'}
@@ -2149,7 +2153,9 @@ packages:
 
 snapshots:
 
-  '@attenzione/shipitto@1.0.0': {}
+  '@attenzione/shipitto@1.1.1':
+    dependencies:
+      strip-json-comments: 5.1.0
 
   '@babel/code-frame@7.29.7':
     dependencies:
@@ -3882,6 +3888,8 @@ snapshots:
   strip-ansi@7.2.0:
     dependencies:
       ansi-regex: 6.6.0
+
+  strip-json-comments@5.1.0: {}
 
   thread-stream@4.2.1:
     dependencies:
