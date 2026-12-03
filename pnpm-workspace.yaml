@@ -6,7 +6,7 @@ allowBuilds:
   dprint: false
   esbuild: false
 minimumReleaseAgeExclude:
-  - "@attenzione/shipitto@1.0.0"
+  - "@attenzione/shipitto@1.1.1"
 permissions:
   "@attenzione/shipitto":
     skills: [

@@ -1,0 +1,2 @@
+- build: update shipitto to 1.1.1, so the Dependabot fragment workflow runs on `pull_request`
+  - GitHub blocks `pull_request_target` on public repositories by default, so the workflow failed to start.
