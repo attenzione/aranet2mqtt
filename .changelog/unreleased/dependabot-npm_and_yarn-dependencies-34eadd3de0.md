@@ -1,0 +1,4 @@
+- chore: update dependencies (3)
+  - dprint (0.65.0 → 0.66.0)
+  - eslint (10.15.0 → 10.16.0)
+  - mqtt (5.16.1 → 5.17.0)

@@ -192,8 +192,8 @@ importers:
         specifier: ^5.12.8
         version: 5.12.8
       mqtt:
-        specifier: ^5.16.1
-        version: 5.16.1
+        specifier: ^5.17.0
+        version: 5.17.0
       yaml:
         specifier: ^2.9.1
         version: 2.9.1
@@ -215,7 +215,7 @@ importers:
         version: 0.101.0
       '@eslint/js':
         specifier: ^10.0.1
-        version: 10.0.1(eslint@10.15.0)
+        version: 10.0.1(eslint@10.16.0)
       '@preact/preset-vite':
         specifier: ^2.10.6
         version: 2.10.6(@babel/core@7.29.13)(preact@11.2.0)(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1))
@@ -226,8 +226,8 @@ importers:
         specifier: ^1.2.0
         version: 1.2.0
       dprint:
-        specifier: ^0.65.0
-        version: 0.65.0
+        specifier: ^0.66.0
+        version: 0.66.0
       dprint-plugin-malva:
         specifier: ^0.16.1
         version: 0.16.1
@@ -238,8 +238,8 @@ importers:
         specifier: ^0.6.0
         version: 0.6.0
       eslint:
-        specifier: ^10.15.0
-        version: 10.15.0
+        specifier: ^10.16.0
+        version: 10.16.0
       markdownlint-cli2:
         specifier: ^0.24.2
         version: 0.24.2
@@ -251,7 +251,7 @@ importers:
         version: 6.0.3
       typescript-eslint:
         specifier: ^8.74.0
-        version: 8.74.0(eslint@10.15.0)(typescript@6.0.3)
+        version: 8.74.0(eslint@10.16.0)(typescript@6.0.3)
       vite:
         specifier: ^8.4.0
         version: 8.4.0(@types/node@26.6.11)(yaml@2.9.1)
@@ -369,101 +369,101 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@dprint/android-arm64@0.65.0':
-    resolution: {integrity: sha512-BEE0RLN+yjDZnPHnw/c+QUk6l0YIIoQP/dqbw5WjYWsl0AC5htu/6f9gIYFdtu7H7TzLQhqIQuIq5uRpHEuU3g==}
+  '@dprint/android-arm64@0.66.0':
+    resolution: {integrity: sha512-lTamltI4yXtgzT6ejcKF6YyZFIRo/G8z+TAILBaz0uWWYvIXDfYlspLHQv+o+pHwzr8Bm/GRwLBKZlMRnu8i1Q==}
     cpu: [arm64]
     os: [android]
 
-  '@dprint/android-x64@0.65.0':
-    resolution: {integrity: sha512-oYA0/qqXwY+invZ2+l+7RyzPS3yH96ERh2PL6BWwBMKUSg9IoI/o+O9sgbQRb5UudqGQXq0QBf1uQLRA3u3M9w==}
+  '@dprint/android-x64@0.66.0':
+    resolution: {integrity: sha512-KJoLRdyVLJKYoF6IYv5BklRNlCx5At1UbR5DRfvu1txrbFJh7dXpZTDbCtQvvvbXLjp918IPhSdt7m6OyGae9w==}
     cpu: [x64]
     os: [android]
 
-  '@dprint/darwin-arm64@0.65.0':
-    resolution: {integrity: sha512-bfkOminRCL4/chnj9hsQGyWz4S8h2WS32D1wlO5QCVwZU0SEpoGpo1ih8yDfIY/XL+RWfM5ygCtqdarnQ/nrFA==}
+  '@dprint/darwin-arm64@0.66.0':
+    resolution: {integrity: sha512-I55a+M6x+JI8jKbZtdoUAxAWkKIMxurTsHaPQcIMLofMKe3L/ydjXudyjechULIpRhb0A0eYotmlvplbiY1rcw==}
     cpu: [arm64]
     os: [darwin]
 
-  '@dprint/darwin-x64@0.65.0':
-    resolution: {integrity: sha512-9hsmOWv7V69oILyPtK4xHoqKyT3C2QG4pAL2wHis5vPkQ99iGWNiEd8M5EQhObWzSK59ud/6MrwMRpK2IGeMVw==}
+  '@dprint/darwin-x64@0.66.0':
+    resolution: {integrity: sha512-MaGFSh24jDsqsbRnGpzz0bd2cSQmCveW6jlGc7PFY/6GR3E0byfSbuR05XDWzIlbNXgJCFk7oNcYtB8lsAX+Ug==}
     cpu: [x64]
     os: [darwin]
 
-  '@dprint/freebsd-arm64@0.65.0':
-    resolution: {integrity: sha512-2qGBfSn7PgxDJ4BXkp9YBQkzdx2oUdZPljBSxJ+vUYHlJ5nhXDuQwSY6anY1tQbFUOYKJ++7NO/7VPfYDrkrIQ==}
+  '@dprint/freebsd-arm64@0.66.0':
+    resolution: {integrity: sha512-LCwv3aBC5+9gdMY9muqiWyzDr9/U+cGo9weVgiWiAfa/kZz2lQSgnXtChLePVGsUdOC8hR8YEsRI36cb5kFXOg==}
     cpu: [arm64]
     os: [freebsd]
 
-  '@dprint/freebsd-x64@0.65.0':
-    resolution: {integrity: sha512-oOD/AZUyBGI5Fu1SWcoTBtk2KrTMzCupOTSN7bzZBQhxwzxufcirrfy0W/IX89S4yU578PvaCdEdgueqs9DGkg==}
+  '@dprint/freebsd-x64@0.66.0':
+    resolution: {integrity: sha512-S5tHRvhrFugsr4Wf1GtfhHyv66lQjUlcqp7cLP1z3amHhotGIMe02wCxKpBKpWQGk6z/XoERHHhLOaHV4i/2fw==}
     cpu: [x64]
     os: [freebsd]
 
   '@dprint/json@0.26.0':
     resolution: {integrity: sha512-yuesFKq2aFAx8VU1I2A3HFVMlX8ED52ZKUKGW6+WKviRFtvgkxxE7zcQ7pqTZURH/TLHj84mHaBjMOqTYR3m6Q==}
 
-  '@dprint/linux-arm64-glibc@0.65.0':
-    resolution: {integrity: sha512-veuVnT240iB2Ysy1RcieOKMT4PAKMv8wmUa3qAIm1zDIVSxWRuaYDECLuqGKnM3LhFmK/MDEk3fVth5K4A9OtA==}
+  '@dprint/linux-arm64-glibc@0.66.0':
+    resolution: {integrity: sha512-gdEekUodpJIS+v1g40odO08pT+fEK/04566F3zKLN9nGYqrfzaE+6E75zMb3UWuKbTf5fKs9OEOV4lzNePIzBg==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@dprint/linux-arm64-musl@0.65.0':
-    resolution: {integrity: sha512-FAyIptI7XKv6Fh7GUDJO7vnB7qP+bf6XTr2Gzz0k/hGzD1SN6EhKmi7OHXIf4SeojtVZc6gwSL1jknRbMsrZLQ==}
+  '@dprint/linux-arm64-musl@0.66.0':
+    resolution: {integrity: sha512-gU7C8fqVwitEIOXoKlHXCF0/ICTBZUj/5etZNZganKXmo6GBX4EINfxq5U1i9KoL7i6YOstJikhhQZzbTuMqlw==}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@dprint/linux-loong64-glibc@0.65.0':
-    resolution: {integrity: sha512-aVMSJuq2LKfEk8mxLzuWOkj8q+qamednMpmiWtIwJzqAw0zGth0HrTukR7zpyv6LwQxE5A3ezwZTlaSHcmqOWA==}
+  '@dprint/linux-loong64-glibc@0.66.0':
+    resolution: {integrity: sha512-mbi6Kep4cCvPIiQ19EbWK/ytU18/ARWZvjeuaChW/gOz39xkkY5+DhSUPW46TVdFD/sL81IHqforsbsSqdxVTA==}
     cpu: [loong64]
     os: [linux]
     libc: [glibc]
 
-  '@dprint/linux-loong64-musl@0.65.0':
-    resolution: {integrity: sha512-ndMc3Ln8Fz8BrZ5Wlmuc9fb+zdAWoPccimMF0rFVPOUUmbipHynWl9l/FFIEQrZfMoyyKcZUtH27RN8ripvi5A==}
+  '@dprint/linux-loong64-musl@0.66.0':
+    resolution: {integrity: sha512-u0UcUySXztVRttTVdRorjRnhukVbD30fREHvp2MlqvNhDmh93N9jGWzya1iM4NzW0PiTZX68CUJ21SwZBQZOSQ==}
     cpu: [loong64]
     os: [linux]
     libc: [musl]
 
-  '@dprint/linux-ppc64-glibc@0.65.0':
-    resolution: {integrity: sha512-nZgokeKrkOzDzcZeNEuMu13EXi1dt6rF25+ltHS9o57DLlM0XKdOhf2Iyo3qxFZtBBt+43Zkr7DaT4ljafI/Ow==}
+  '@dprint/linux-ppc64-glibc@0.66.0':
+    resolution: {integrity: sha512-iTS/4sWmGFPAcgRGaiNBIGovICGYOa/RXtXveF3QGLXWtuxsSTeWDlNuL1dkQWIu5vl8navXdI63pJ5SUPOccg==}
     cpu: [ppc64]
     os: [linux]
     libc: [glibc]
 
-  '@dprint/linux-ppc64-musl@0.65.0':
-    resolution: {integrity: sha512-RJIs8iM4xc7XpCgYhh3S5kPsb/KEj91Ea4XFZ4hbndU7hT/+pnGCe8j8H9z9T4hw6WWJEdNwxJpPm9r0IwxluA==}
+  '@dprint/linux-ppc64-musl@0.66.0':
+    resolution: {integrity: sha512-dwAl+C7JDt4CFHzJfW7N+re65pHmK8/vnhNfuwE8HhSGzEmQ4TfNddd1U8nPtbsD4qM/C7Olm9J38JAhc02zQA==}
     cpu: [ppc64]
     os: [linux]
     libc: [musl]
 
-  '@dprint/linux-riscv64-glibc@0.65.0':
-    resolution: {integrity: sha512-bSQdJNW91GUeecmUoWeQg7kXWChWxKSZTGCJS9ZwS7/T9yL89H4a7ZxgotBAYOF1bH08nEiySbYeKypXNNVLpQ==}
+  '@dprint/linux-riscv64-glibc@0.66.0':
+    resolution: {integrity: sha512-TCk91RWIu2vyszI2UxdwSjmzsikL4InmdsEdNkiUPfou+caWnRhqAqkXyU44BwVJVok6UOHa9SWlvetpcstjdg==}
     cpu: [riscv64]
     os: [linux]
     libc: [glibc]
 
-  '@dprint/linux-riscv64-musl@0.65.0':
-    resolution: {integrity: sha512-NCYhmZQ8qFHhzahGP2bqag98lNlMlfumMUIL1p78TROCcmeDx/jf4xMwp9r92CbG4vxjicaFVCBRJdloKXlgiA==}
+  '@dprint/linux-riscv64-musl@0.66.0':
+    resolution: {integrity: sha512-ezRwziqVp56tUKhBm1AEkv9l5nVQvQmlKlvWguXj1gCPfbZhspj+LAQsXFDtsOWz/pMVFGhVmeU/G1sqqGVhFA==}
     cpu: [riscv64]
     os: [linux]
     libc: [musl]
 
-  '@dprint/linux-s390x-glibc@0.65.0':
-    resolution: {integrity: sha512-qlOTzlUacVDzgPAUX/UIw5ZHiDj1Z1i990NzhFdLJiUYg5+NFCmAtMKORB2e/JQZ8I2V3xpHXUgIlCryKe4ngQ==}
+  '@dprint/linux-s390x-glibc@0.66.0':
+    resolution: {integrity: sha512-zlw8/R+/s+s6EYQK2btS4aIMiuV6XRT4WB3IvROpzy+kIZ9GeJ2YyrRpUIT3wlIMt40OJrKH5jCyc6v5L49i7Q==}
     cpu: [s390x]
     os: [linux]
     libc: [glibc]
 
-  '@dprint/linux-x64-glibc@0.65.0':
-    resolution: {integrity: sha512-edcSFtFrpH/X/j0stOHsPLt4FCDERZ7ov5zKnFUi/kOb7BVt3ffq2aHsLEPmQsVsifZRavM8M3GIcHNzGQvYSw==}
+  '@dprint/linux-x64-glibc@0.66.0':
+    resolution: {integrity: sha512-y42obQdgrq2eHNNm3eRNS+Oxwadah7hs0JE/dsbVpqL62wJKApaaZ7rBYyoHC4nUIUi8HlPK3Rp7fnIkvXSNxw==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@dprint/linux-x64-musl@0.65.0':
-    resolution: {integrity: sha512-8KM8bdLsDd2orYtkBvFFGsL0iNMbckPSIJAQvi/k77qz2uX2i6EokGYP2AzUchNBDsEPypURxcICh6IDRzWNgQ==}
+  '@dprint/linux-x64-musl@0.66.0':
+    resolution: {integrity: sha512-SUW3P1+jq5bbpA35esJxq0IQCWtLQorzpMC06Gna0SXytE21t2ntmZQL1psDOaLI0Gcebm1eqPGmXAcgTDrXSw==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
@@ -474,13 +474,13 @@ packages:
   '@dprint/typescript@0.101.0':
     resolution: {integrity: sha512-UesK6sSHYFaQW8T1nbvjXTKm63dgbkobApw/AGRyovP+MnlqkgEM+GfVYnBP/b0GWmaBmk/GOkoR4j9DVSrAnQ==}
 
-  '@dprint/win32-arm64@0.65.0':
-    resolution: {integrity: sha512-sdJYY9U1je/K10rgfB+T/W4Bza+pHanvvJt+WWFsS2zaphAU3ZqgaJLbboXykR1sr8BoZoXQmP6FhGZP+1qGEg==}
+  '@dprint/win32-arm64@0.66.0':
+    resolution: {integrity: sha512-L6PwYMyQJIUTAqa6Vl/jjH486hPStoq1RWi2RAMHuJnCdyp9gncO228kgwUrkgnta/yi+PPtt0voc3u2Ncw0Cg==}
     cpu: [arm64]
     os: [win32]
 
-  '@dprint/win32-x64@0.65.0':
-    resolution: {integrity: sha512-o7QJa5Idq6VocfyXLsXTuJUZF9OBipDEzCcjqRZQWzb1AdxZigwt6jTZeliyclkfsCuCtYc8678DUVe53uGpGw==}
+  '@dprint/win32-x64@0.66.0':
+    resolution: {integrity: sha512-6uCBjvOa+OP6srf0jrAQjlJ3Gw5aHQa4s7ybzaU8TNANaCPFM2Zv+FnsYZ2U6J0vSoZ6DkJp4Sc6mqocXRKnIg==}
     cpu: [x64]
     os: [win32]
 
@@ -494,8 +494,8 @@ packages:
     resolution: {integrity: sha512-R76UKbvsqI68DJJVTVyqFKqU98CN4+B+acxNfEA2IFarSzP0SjtKf/3+fFiXzTyv5Fj3PxLkGHe2wnVWWMxobQ==}
     engines: {node: ^12.0.0 || ^14.0.0 || >=16.0.0}
 
-  '@eslint/config-array@0.23.6':
-    resolution: {integrity: sha512-WrTH7nioI9QPY4NZGnsywmecswJdgeq4BCM76qok9VgjTO29ZgUzUvcuJLVPYVQM4uDbaPBU0M33R9DIxI8X3w==}
+  '@eslint/config-array@0.23.7':
+    resolution: {integrity: sha512-Ix1tmZjA7/OmE7ROAfORe83hVnqlDzLpZVHFjHQt5mvLm1U03qMexpaxKqFIL362QV32SoPaZqmKQr3tdqFY2w==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
   '@eslint/config-helpers@0.7.0':
@@ -1027,7 +1027,6 @@ packages:
 
   concat-stream@2.0.0:
     resolution: {integrity: sha512-MWufYdFw53ccGjCA+Ol7XJYpAlW6/prSMzuPOTRnJGcGzuhLn4Scrz7qf6o8bROZ514ltazcIFJZevcfbo0x7A==}
-    engines: {'0': node >= 6.0}
 
   content-disposition@3.1.0:
     resolution: {integrity: sha512-6lwVDK9bsenmMu7hxcLuUiu+FzFBDAdfQR1LKbE+SCo7/Qfpm2NG8X9f8AJgumfoVID/4r1stSxcmCeiT7pfkQ==}
@@ -1103,8 +1102,8 @@ packages:
   dprint-plugin-yaml@0.6.0:
     resolution: {integrity: sha512-jFCM6LxutTjfiSR7BtDhbZA2OvuqYY9xksULg0vdu0nZV1hiaupvRfJHGZSiQS9aLmqMNc+5WcHpOBSwxCK7qQ==}
 
-  dprint@0.65.0:
-    resolution: {integrity: sha512-K7z0wMfGYAQejZ7T4iOMlEaqLtCKnueJsZ4HVjBP9VCik/zS2opp2qxO4lU1zJDhPsyfm3vSoZwulvSDGV0RVw==}
+  dprint@0.66.0:
+    resolution: {integrity: sha512-Jpx4KHQnpRkLtHCitwdX/IcHgIQPTIxa8oIWJa+33nLQY2E8scjkSaj1rhqw5dV87uqolfJz6pqSGZy4dQCaPg==}
     hasBin: true
 
   electron-to-chromium@1.5.493:
@@ -1144,8 +1143,8 @@ packages:
     resolution: {integrity: sha512-tD40eHxA35h0PEIZNeIjkHoDR4YjjJp34biM0mDvplBe//mB+IHCqHDGV7pxF+7MklTvighcCPPZC7ynWyjdTA==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  eslint@10.15.0:
-    resolution: {integrity: sha512-+5Wg4p+ze3sG1WErYgUO/3H1IQIfFBymVUA0Fo/XTeBOLS6UQIUekpSJ8sdRkn7O7wjh84b55w/roqavH2aScg==}
+  eslint@10.16.0:
+    resolution: {integrity: sha512-Xu3PRLG/wCaZWZ20gkExUcNqL2mWWsXTR+Lln3Sof4Y9WuA678fH9hrlQ8B6UNwbTnsKdDdBYOd2jxtycXVTGQ==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
     hasBin: true
     peerDependencies:
@@ -1653,8 +1652,8 @@ packages:
   mqtt-packet@9.0.2:
     resolution: {integrity: sha512-MvIY0B8/qjq7bKxdN1eD+nrljoeaai+qjLJgfRn3TiMuz0pamsIWY2bFODPZMSNmabsLANXsLl4EMoWvlaTZWA==}
 
-  mqtt@5.16.1:
-    resolution: {integrity: sha512-9aEaiR/mLblsMAiynD8quhcGTaINdta2bdyknAtfVzESfoe6Ncdh/uEs5p+3zqcTEtgYErwL4pNk0QkAynXxlg==}
+  mqtt@5.17.0:
+    resolution: {integrity: sha512-ZW1PXUkJ6EwnLHy68r6r9eHpmaSB1HEE1vA+w3PgKrto2xV/iB1eNAoaTxpgopovYlAnokkvO3b9S5NgCLGb+Q==}
     engines: {node: '>=16.0.0'}
     hasBin: true
 
@@ -2300,77 +2299,77 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@dprint/android-arm64@0.65.0':
+  '@dprint/android-arm64@0.66.0':
     optional: true
 
-  '@dprint/android-x64@0.65.0':
+  '@dprint/android-x64@0.66.0':
     optional: true
 
-  '@dprint/darwin-arm64@0.65.0':
+  '@dprint/darwin-arm64@0.66.0':
     optional: true
 
-  '@dprint/darwin-x64@0.65.0':
+  '@dprint/darwin-x64@0.66.0':
     optional: true
 
-  '@dprint/freebsd-arm64@0.65.0':
+  '@dprint/freebsd-arm64@0.66.0':
     optional: true
 
-  '@dprint/freebsd-x64@0.65.0':
+  '@dprint/freebsd-x64@0.66.0':
     optional: true
 
   '@dprint/json@0.26.0': {}
 
-  '@dprint/linux-arm64-glibc@0.65.0':
+  '@dprint/linux-arm64-glibc@0.66.0':
     optional: true
 
-  '@dprint/linux-arm64-musl@0.65.0':
+  '@dprint/linux-arm64-musl@0.66.0':
     optional: true
 
-  '@dprint/linux-loong64-glibc@0.65.0':
+  '@dprint/linux-loong64-glibc@0.66.0':
     optional: true
 
-  '@dprint/linux-loong64-musl@0.65.0':
+  '@dprint/linux-loong64-musl@0.66.0':
     optional: true
 
-  '@dprint/linux-ppc64-glibc@0.65.0':
+  '@dprint/linux-ppc64-glibc@0.66.0':
     optional: true
 
-  '@dprint/linux-ppc64-musl@0.65.0':
+  '@dprint/linux-ppc64-musl@0.66.0':
     optional: true
 
-  '@dprint/linux-riscv64-glibc@0.65.0':
+  '@dprint/linux-riscv64-glibc@0.66.0':
     optional: true
 
-  '@dprint/linux-riscv64-musl@0.65.0':
+  '@dprint/linux-riscv64-musl@0.66.0':
     optional: true
 
-  '@dprint/linux-s390x-glibc@0.65.0':
+  '@dprint/linux-s390x-glibc@0.66.0':
     optional: true
 
-  '@dprint/linux-x64-glibc@0.65.0':
+  '@dprint/linux-x64-glibc@0.66.0':
     optional: true
 
-  '@dprint/linux-x64-musl@0.65.0':
+  '@dprint/linux-x64-musl@0.66.0':
     optional: true
 
   '@dprint/markdown@0.29.1': {}
 
   '@dprint/typescript@0.101.0': {}
 
-  '@dprint/win32-arm64@0.65.0':
+  '@dprint/win32-arm64@0.66.0':
     optional: true
 
-  '@dprint/win32-x64@0.65.0':
+  '@dprint/win32-x64@0.66.0':
     optional: true
 
-  '@eslint-community/eslint-utils@4.10.1(eslint@10.15.0)':
+  '@eslint-community/eslint-utils@4.10.1(eslint@10.16.0)':
     dependencies:
-      eslint: 10.15.0
+      eslint: 10.16.0
       eslint-visitor-keys: 3.4.3
 
   '@eslint-community/regexpp@4.12.3': {}
 
-  '@eslint/config-array@0.23.6':
+  '@eslint/config-array@0.23.7':
     dependencies:
       '@eslint/object-schema': 3.0.5
       debug: 4.4.3
@@ -2386,9 +2385,9 @@ snapshots:
     dependencies:
       '@types/json-schema': 7.0.15
 
-  '@eslint/js@10.0.1(eslint@10.15.0)':
+  '@eslint/js@10.0.1(eslint@10.16.0)':
     optionalDependencies:
-      eslint: 10.15.0
+      eslint: 10.16.0
 
   '@eslint/object-schema@3.0.5': {}
 
@@ -2646,15 +2645,15 @@ snapshots:
     dependencies:
       '@types/node': 26.6.11
 
-  '@typescript-eslint/eslint-plugin@8.74.0(@typescript-eslint/parser@8.74.0(eslint@10.15.0)(typescript@6.0.3))(eslint@10.15.0)(typescript@6.0.3)':
+  '@typescript-eslint/eslint-plugin@8.74.0(@typescript-eslint/parser@8.74.0(eslint@10.16.0)(typescript@6.0.3))(eslint@10.16.0)(typescript@6.0.3)':
     dependencies:
       '@eslint-community/regexpp': 4.12.3
-      '@typescript-eslint/parser': 8.74.0(eslint@10.15.0)(typescript@6.0.3)
+      '@typescript-eslint/parser': 8.74.0(eslint@10.16.0)(typescript@6.0.3)
       '@typescript-eslint/scope-manager': 8.74.0
-      '@typescript-eslint/type-utils': 8.74.0(eslint@10.15.0)(typescript@6.0.3)
-      '@typescript-eslint/utils': 8.74.0(eslint@10.15.0)(typescript@6.0.3)
+      '@typescript-eslint/type-utils': 8.74.0(eslint@10.16.0)(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.74.0(eslint@10.16.0)(typescript@6.0.3)
       '@typescript-eslint/visitor-keys': 8.74.0
-      eslint: 10.15.0
+      eslint: 10.16.0
       ignore: 7.0.17
       natural-compare: 1.4.0
       ts-api-utils: 2.5.0(typescript@6.0.3)
@@ -2663,14 +2662,14 @@ snapshots:
       - '@typescript/native'
       - supports-color
 
-  '@typescript-eslint/parser@8.74.0(eslint@10.15.0)(typescript@6.0.3)':
+  '@typescript-eslint/parser@8.74.0(eslint@10.16.0)(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/scope-manager': 8.74.0
       '@typescript-eslint/types': 8.74.0
       '@typescript-eslint/typescript-estree': 8.74.0(typescript@6.0.3)
       '@typescript-eslint/visitor-keys': 8.74.0
       debug: 4.4.3
-      eslint: 10.15.0
+      eslint: 10.16.0
       typescript: 6.0.3
     transitivePeerDependencies:
       - '@typescript/native'
@@ -2694,13 +2693,13 @@ snapshots:
     dependencies:
       typescript: 6.0.3
 
-  '@typescript-eslint/type-utils@8.74.0(eslint@10.15.0)(typescript@6.0.3)':
+  '@typescript-eslint/type-utils@8.74.0(eslint@10.16.0)(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/types': 8.74.0
       '@typescript-eslint/typescript-estree': 8.74.0(typescript@6.0.3)
-      '@typescript-eslint/utils': 8.74.0(eslint@10.15.0)(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.74.0(eslint@10.16.0)(typescript@6.0.3)
       debug: 4.4.3
-      eslint: 10.15.0
+      eslint: 10.16.0
       ts-api-utils: 2.5.0(typescript@6.0.3)
       typescript: 6.0.3
     transitivePeerDependencies:
@@ -2724,13 +2723,13 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/utils@8.74.0(eslint@10.15.0)(typescript@6.0.3)':
+  '@typescript-eslint/utils@8.74.0(eslint@10.16.0)(typescript@6.0.3)':
     dependencies:
-      '@eslint-community/eslint-utils': 4.10.1(eslint@10.15.0)
+      '@eslint-community/eslint-utils': 4.10.1(eslint@10.16.0)
       '@typescript-eslint/scope-manager': 8.74.0
       '@typescript-eslint/types': 8.74.0
       '@typescript-eslint/typescript-estree': 8.74.0(typescript@6.0.3)
-      eslint: 10.15.0
+      eslint: 10.16.0
       typescript: 6.0.3
     transitivePeerDependencies:
       - '@typescript/native'
@@ -2961,27 +2960,27 @@ snapshots:
 
   dprint-plugin-yaml@0.6.0: {}
 
-  dprint@0.65.0:
+  dprint@0.66.0:
     optionalDependencies:
-      '@dprint/android-arm64': 0.65.0
-      '@dprint/android-x64': 0.65.0
-      '@dprint/darwin-arm64': 0.65.0
-      '@dprint/darwin-x64': 0.65.0
-      '@dprint/freebsd-arm64': 0.65.0
-      '@dprint/freebsd-x64': 0.65.0
-      '@dprint/linux-arm64-glibc': 0.65.0
-      '@dprint/linux-arm64-musl': 0.65.0
-      '@dprint/linux-loong64-glibc': 0.65.0
-      '@dprint/linux-loong64-musl': 0.65.0
-      '@dprint/linux-ppc64-glibc': 0.65.0
-      '@dprint/linux-ppc64-musl': 0.65.0
-      '@dprint/linux-riscv64-glibc': 0.65.0
-      '@dprint/linux-riscv64-musl': 0.65.0
-      '@dprint/linux-s390x-glibc': 0.65.0
-      '@dprint/linux-x64-glibc': 0.65.0
-      '@dprint/linux-x64-musl': 0.65.0
-      '@dprint/win32-arm64': 0.65.0
-      '@dprint/win32-x64': 0.65.0
+      '@dprint/android-arm64': 0.66.0
+      '@dprint/android-x64': 0.66.0
+      '@dprint/darwin-arm64': 0.66.0
+      '@dprint/darwin-x64': 0.66.0
+      '@dprint/freebsd-arm64': 0.66.0
+      '@dprint/freebsd-x64': 0.66.0
+      '@dprint/linux-arm64-glibc': 0.66.0
+      '@dprint/linux-arm64-musl': 0.66.0
+      '@dprint/linux-loong64-glibc': 0.66.0
+      '@dprint/linux-loong64-musl': 0.66.0
+      '@dprint/linux-ppc64-glibc': 0.66.0
+      '@dprint/linux-ppc64-musl': 0.66.0
+      '@dprint/linux-riscv64-glibc': 0.66.0
+      '@dprint/linux-riscv64-musl': 0.66.0
+      '@dprint/linux-s390x-glibc': 0.66.0
+      '@dprint/linux-x64-glibc': 0.66.0
+      '@dprint/linux-x64-musl': 0.66.0
+      '@dprint/win32-arm64': 0.66.0
+      '@dprint/win32-x64': 0.66.0
 
   electron-to-chromium@1.5.493: {}
 
@@ -3008,11 +3007,11 @@ snapshots:
 
   eslint-visitor-keys@5.0.1: {}
 
-  eslint@10.15.0:
+  eslint@10.16.0:
     dependencies:
-      '@eslint-community/eslint-utils': 4.10.1(eslint@10.15.0)
+      '@eslint-community/eslint-utils': 4.10.1(eslint@10.16.0)
       '@eslint-community/regexpp': 4.12.3
-      '@eslint/config-array': 0.23.6
+      '@eslint/config-array': 0.23.7
       '@eslint/config-helpers': 0.7.0
       '@eslint/core': 1.2.1
       '@eslint/plugin-kit': 0.7.3
@@ -3631,7 +3630,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  mqtt@5.16.1:
+  mqtt@5.17.0:
     dependencies:
       '@types/readable-stream': 4.0.25
       '@types/ws': 8.18.2
@@ -3924,13 +3923,13 @@ snapshots:
 
   typedarray@0.0.6: {}
 
-  typescript-eslint@8.74.0(eslint@10.15.0)(typescript@6.0.3):
+  typescript-eslint@8.74.0(eslint@10.16.0)(typescript@6.0.3):
     dependencies:
-      '@typescript-eslint/eslint-plugin': 8.74.0(@typescript-eslint/parser@8.74.0(eslint@10.15.0)(typescript@6.0.3))(eslint@10.15.0)(typescript@6.0.3)
-      '@typescript-eslint/parser': 8.74.0(eslint@10.15.0)(typescript@6.0.3)
+      '@typescript-eslint/eslint-plugin': 8.74.0(@typescript-eslint/parser@8.74.0(eslint@10.16.0)(typescript@6.0.3))(eslint@10.16.0)(typescript@6.0.3)
+      '@typescript-eslint/parser': 8.74.0(eslint@10.16.0)(typescript@6.0.3)
       '@typescript-eslint/typescript-estree': 8.74.0(typescript@6.0.3)
-      '@typescript-eslint/utils': 8.74.0(eslint@10.15.0)(typescript@6.0.3)
-      eslint: 10.15.0
+      '@typescript-eslint/utils': 8.74.0(eslint@10.16.0)(typescript@6.0.3)
+      eslint: 10.16.0
       typescript: 6.0.3
     transitivePeerDependencies:
       - '@typescript/native'
