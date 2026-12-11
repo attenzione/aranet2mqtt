@@ -9,6 +9,12 @@ carrying its type as a prefix, and this project adheres to [Semantic Versioning]
 
 _Incoming fragments: see [.changelog/unreleased/](.changelog/unreleased/)_
 
+## [0.3.4] - 2026-12-11
+
+- chore: update dependencies (8) (#24)
+- chore: update dependencies (3) (#23)
+- build: update shipitto to 1.1.1, so the Dependabot fragment workflow runs on `pull_request` (#22)
+
 ## [0.3.3] - 2026-12-03
 
 - build: adopt shipitto for changelog fragments, pull requests and releases (#20)
