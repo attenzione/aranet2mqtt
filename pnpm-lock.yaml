@@ -223,8 +223,8 @@ importers:
         specifier: ^26.6.11
         version: 26.6.11
       aedes:
-        specifier: ^1.2.0
-        version: 1.2.0
+        specifier: ^2.1.0
+        version: 2.1.0
       dprint:
         specifier: ^0.66.2
         version: 0.66.2
@@ -623,6 +623,10 @@ packages:
   '@pinojs/redact@0.4.0':
     resolution: {integrity: sha512-k2ENnmBugE/rzQfEcdWHcCY+/FM3VLzH9cYEsbdsoqrvzAKRhUZeRNhAZvB8OitQJ1TBed3yqWtdjzS6wJKBwg==}
 
+  '@platformatic/dynamic-buffer@0.6.0':
+    resolution: {integrity: sha512-EhSFuWB7UJ5rRu0BWHo7p/fkiNbPAR4WMTtxoLLy24LsjT4Zae3Z6q/rY+TT0sqhr8OKaveTbEwsceJobD2FOQ==}
+    engines: {node: '>= 22.19.0'}
+
   '@preact/preset-vite@2.10.6':
     resolution: {integrity: sha512-ZZ5RIT2ZVXg8UxRA8VZpoT8CdpDG7RFIqOT4bELqNBp85+HKvQBbgmh3gsoW1UOQXx26TLe+ZRNKI7q281Kckw==}
     peerDependencies:
@@ -903,13 +907,17 @@ packages:
     resolution: {integrity: sha512-PLjKJElXEYB66RzHhJCw0SrRLfSmGRbbg2mtO5t/6FAbFp8vC0cG5ErhvPvfa9iKBrKZwoluWLgn8doBU8sRAw==}
     engines: {node: '>=20'}
 
+  aedes-packet@5.0.0:
+    resolution: {integrity: sha512-p0wwSDS1khAAzhhz+WiTr9djakhn7BmEXn1Df+Bj27KmLO0Zc3Vt3MAvIYfkAeOkxNaVbADWJe/9Ho0jGiy6GA==}
+    engines: {node: '>=22.19.0'}
+
   aedes-persistence@11.0.0:
     resolution: {integrity: sha512-6ufVYbC9qrYC9te/jdVX1nXKSRJpUOi3XGLYWfmHo3ijrieZOX6k2/35LFZaX1E2VL2lV9xtq2NLNalPciuxeg==}
     engines: {node: '>=20'}
 
-  aedes@1.2.0:
-    resolution: {integrity: sha512-fCgK7TzmP2zGYS2iI/RE1tjHAIIqq5MjeOx3bicd89aTWTac+wiaywwIWhQQK6CXS+ml7ssGz8NntKYL5jPaZA==}
-    engines: {node: '>=20'}
+  aedes@2.1.0:
+    resolution: {integrity: sha512-UfW9sECVK5ggWcm76fPj7oVWVFnk4k8NWG1+WpSwoA+xAIr2N/obBzrNJCD0TISvn1w6WRq645L0L9NDI17ruA==}
+    engines: {node: '>=22.19.0'}
     peerDependencies:
       aedes-persistence-level: ^9.1.2
       aedes-persistence-mongodb: ^9.3.1
@@ -1648,6 +1656,10 @@ packages:
   mqemitter@7.1.0:
     resolution: {integrity: sha512-GnBDNz3lxmllW201ne0mrmdy5tPOTnc79jjVcsfUa2LG2pUGeyGWVeiae6ZysfC/64XrYOqCKRAQYrB7pGyBVQ==}
     engines: {node: '>=20'}
+
+  mqtt-packet@10.0.0:
+    resolution: {integrity: sha512-c7OfoQIt1fYTPk7WUf52DzS9r9Wpcz0djPGmcOfQyvOAszm0vTLOAP7XBu3bg7Rt5BBD74/72TOO7Kl7ppNqSg==}
+    engines: {node: '>=22.19.0'}
 
   mqtt-packet@9.0.2:
     resolution: {integrity: sha512-MvIY0B8/qjq7bKxdN1eD+nrljoeaai+qjLJgfRn3TiMuz0pamsIWY2bFODPZMSNmabsLANXsLl4EMoWvlaTZWA==}
@@ -2504,6 +2516,10 @@ snapshots:
 
   '@pinojs/redact@0.4.0': {}
 
+  '@platformatic/dynamic-buffer@0.6.0':
+    dependencies:
+      buffer: 6.0.3
+
   '@preact/preset-vite@2.10.6(@babel/core@7.29.13)(preact@11.3.0)(vite@8.4.1(@types/node@26.6.11)(yaml@2.9.1))':
     dependencies:
       '@babel/core': 7.29.13
@@ -2769,6 +2785,12 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  aedes-packet@5.0.0:
+    dependencies:
+      mqtt-packet: 10.0.0
+    transitivePeerDependencies:
+      - supports-color
+
   aedes-persistence@11.0.0:
     dependencies:
       aedes-packet: 4.0.1
@@ -2776,12 +2798,12 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  aedes@1.2.0:
+  aedes@2.1.0:
     dependencies:
-      aedes-packet: 4.0.1
+      aedes-packet: 5.0.0
       aedes-persistence: 11.0.0
       mqemitter: 7.1.0
-      mqtt-packet: 9.0.2
+      mqtt-packet: 10.0.0
     transitivePeerDependencies:
       - supports-color
 
@@ -3621,6 +3643,16 @@ snapshots:
     dependencies:
       fastparallel: 2.4.1
       qlobber: 8.0.1
+
+  mqtt-packet@10.0.0:
+    dependencies:
+      '@platformatic/dynamic-buffer': 0.6.0
+      buffer: 6.0.3
+      debug: 4.4.3
+      events: 3.3.0
+      process-nextick-args: 2.0.1
+    transitivePeerDependencies:
+      - supports-color
 
   mqtt-packet@9.0.2:
     dependencies:
