@@ -1,6 +1,6 @@
 {
   "name": "aranet2mqtt",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "private": true,
   "description": "Aranet4 sensors on MQTT as a Zigbee2MQTT-style bridge, with a web UI.",
   "repository": {
