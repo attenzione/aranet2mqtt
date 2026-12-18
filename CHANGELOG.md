@@ -9,6 +9,14 @@ carrying its type as a prefix, and this project adheres to [Semantic Versioning]
 
 _Incoming fragments: see [.changelog/unreleased/](.changelog/unreleased/)_
 
+## [0.3.5] - 2026-12-18
+
+- build: drop the markdownlint-cli2 check from the scripts and CI (#29)
+- build: the project and the Docker image build with pnpm 12.30.1 instead of 12.23.0 (#28)
+- chore: update dependencies (4) (#28)
+- chore: update aedes (1.2.0 → 2.1.0) (#27)
+- chore: update dependencies (9) (#26)
+
 ## [0.3.4] - 2026-12-11
 
 - chore: update dependencies (8) (#24)
