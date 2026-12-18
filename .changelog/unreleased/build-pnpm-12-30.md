@@ -1,0 +1,6 @@
+- build: the project and the Docker image build with pnpm 12.30.1 instead of 12.23.0
+- chore: update dependencies (4)
+  - fastify (5.12.9 → 5.12.10)
+  - mqtt (5.17.0 → 5.18.0)
+  - set-cookie-parser (3.2.3 → 4.1.0)
+  - vite (8.4.3 → 8.4.4)
