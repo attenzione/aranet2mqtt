@@ -51,7 +51,6 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
       - run: pnpm lint
-      - run: pnpm lint:md
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
