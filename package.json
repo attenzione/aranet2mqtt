@@ -39,7 +39,7 @@
     "@eslint/js": "^10.0.1",
     "@preact/preset-vite": "^2.10.6",
     "@types/node": "^26.6.12",
-    "aedes": "^1.2.0",
+    "aedes": "^2.1.0",
     "dprint": "^0.67.1",
     "dprint-plugin-malva": "^0.16.2",
     "dprint-plugin-markup": "^0.28.0",
