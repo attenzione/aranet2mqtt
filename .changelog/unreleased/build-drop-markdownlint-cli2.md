@@ -1,0 +1,2 @@
+- build: drop the markdownlint-cli2 check from the scripts and CI
+  - The rules stay in `.markdownlint.jsonc` for editors, and `.changelog/.markdownlint.jsonc` lets fragments start without a heading.
