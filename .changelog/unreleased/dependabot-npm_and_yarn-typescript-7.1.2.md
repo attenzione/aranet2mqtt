@@ -1,0 +1,1 @@
+- chore: update typescript (6.0.3 → 7.1.2)
