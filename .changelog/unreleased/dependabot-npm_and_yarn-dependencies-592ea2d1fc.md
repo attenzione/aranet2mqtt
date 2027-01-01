@@ -1,0 +1,5 @@
+- chore: update dependencies (4)
+  - aedes (2.1.0 → 2.2.1)
+  - mqtt (5.18.0 → 5.18.1)
+  - typescript-eslint (8.77.0 → 8.79.0)
+  - vite (8.4.5 → 8.4.6)
